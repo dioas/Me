@@ -41,8 +41,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-// Runs before paint so a light-mode visitor never sees the dark default flash.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.add('light')}catch(e){}`;
+// Dark is the default for everyone; light is opt-in through the toggle, so the
+// system preference is deliberately not consulted. Runs before paint so a
+// returning light-theme visitor never sees the dark default flash.
+const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}`;
 
 export default function RootLayout({
   children,

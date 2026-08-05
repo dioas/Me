@@ -96,9 +96,13 @@ accessibility is kept at 100.
 
 ### Theming
 
-`app/layout.tsx` inlines a small pre-paint script that reads `localStorage`
-(falling back to `prefers-color-scheme`) and adds `.light` before first paint,
-so a light-mode visitor never sees the dark default flash. `<html>` carries
+Dark is the default for every first-time visitor. `prefers-color-scheme` is
+deliberately not consulted — light is opt-in through the toggle and remembered
+in `localStorage` from then on.
+
+`app/layout.tsx` inlines a small pre-paint script that reads that stored choice
+and adds `.light` before first paint, so a returning light-theme visitor never
+sees the dark default flash. `<html>` carries
 `suppressHydrationWarning` because that script mutates a server-rendered
 attribute. `ThemeToggle` swaps the icon in pure CSS off the `light:` variant
 rather than component state, which keeps it correct before hydration.

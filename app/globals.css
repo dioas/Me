@@ -1,74 +1,167 @@
 @import 'tailwindcss';
 
-@theme {
-  --color-base: #060a13;
-  --color-surface: #0c1322;
-  --color-surface-2: #111a2e;
-  --color-line: #1e2a44;
-  --color-muted: #93a4c3;
-  --color-accent: #38e2c4;
-  --color-accent-2: #4f8cff;
+/* Theme swap lives on <html>, which is also :root, so the palette custom
+   properties below resolve against whichever class is present. */
+@custom-variant light (&:where(.light, .light *));
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+/* `inline` so utilities compile to var(--canvas) rather than an extra hop
+   through --color-canvas, which would freeze at the :root value. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+:root {
+  color-scheme: dark;
+
+  --canvas: #08090a;
+  --surface: #0e1011;
+  --raised: #16181b;
+  --line: #202326;
+  --line-strong: #2c3034;
+  --text: #f5f6f7;
+  --muted: #9ba1a9;
+  --dim: #767c85;
+  --accent: #5b6cff;
+  --accent-text: #97a3ff;
+  --accent-soft: rgb(91 108 255 / 0.14);
+  --grid-dot: rgb(255 255 255 / 0.11);
+  --sheen: rgb(255 255 255 / 0.045);
+}
+
+.light {
+  color-scheme: light;
+
+  --canvas: #fbfbfa;
+  --surface: #ffffff;
+  --raised: #f4f4f2;
+  --line: #e4e4e1;
+  --line-strong: #d3d3cf;
+  --text: #0a0a0a;
+  --muted: #5a5c60;
+  --dim: #6b6e72;
+  --accent: #3a45d9;
+  --accent-text: #2f39c4;
+  --accent-soft: rgb(58 69 217 / 0.09);
+  --grid-dot: rgb(10 10 10 / 0.14);
+  --sheen: rgb(10 10 10 / 0.025);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-base);
-    color: #e8eefc;
+    background-color: var(--canvas);
+    color: var(--text);
     font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    background-color: var(--accent);
     color: #ffffff;
   }
 
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-base);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-line);
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #2c3c5e;
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-@utility text-gradient {
-  background-image: linear-gradient(
-    120deg,
-    var(--color-accent),
-    var(--color-accent-2)
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+/* Technical voice: eyebrows, metrics, stack lists, timestamps. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
+/* Elevated panel. Depth comes from a hairline border and a top-edge sheen,
+   not from drop shadows, which read cheap on near-black. */
+@utility panel {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image: linear-gradient(to bottom, var(--sheen), transparent 120px);
+}
+
+@utility panel-hover {
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+    border-color 0.25s var(--ease-out-expo),
+    transform 0.25s var(--ease-out-expo);
+
+  &:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+@utility dot-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility link-quiet {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  transition: text-decoration-color 0.2s var(--ease-out-expo);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Gated on scripting so content is never hidden when the observer cannot run. */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s var(--ease-out-expo),
+      transform 0.6s var(--ease-out-expo);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -77,45 +170,15 @@
     transform: none;
     transition: none;
   }
+
   html {
     scroll-behavior: auto;
   }
-}
 
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-  50% {
-    transform: translate(20px, -30px) scale(1.05);
-  }
-}
-
-.animate-float-slow {
-  animation: float-slow 14s ease-in-out infinite;
-}
-
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 45%, transparent);
-  }
-  70% {
-    box-shadow: 0 0 0 10px transparent;
-  }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
-
-.animate-pulse-ring {
-  animation: pulse-ring 2.4s ease-out infinite;
-}
-
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
 }

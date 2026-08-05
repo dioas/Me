@@ -1,38 +1,60 @@
 import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
 import { profile } from '@/lib/data';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist-sans',
+  display: 'swap',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${profile.name} — ${profile.role}`,
-  description: profile.summary,
+  description: profile.metaDescription,
   authors: [{ name: profile.name }],
   keywords: [
     'Frontend Developer',
+    'Design Systems',
+    'Micro-frontends',
+    'Web Performance',
     'React',
-    'Next.js',
     'TypeScript',
-    'Design System',
     'Dio Adhita Saputra',
   ],
   openGraph: {
     title: `${profile.name} — ${profile.role}`,
-    description: profile.tagline,
-    type: 'website',
+    description: profile.metaDescription,
+    url: SITE_URL,
+    siteName: profile.name,
+    locale: 'en_US',
+    type: 'profile',
   },
+  alternates: { canonical: '/' },
 };
+
+// Runs before paint so a light-mode visitor never sees the dark default flash.
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.add('light')}catch(e){}`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>{children}</body>
     </html>

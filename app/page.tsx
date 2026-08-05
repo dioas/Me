@@ -1,11 +1,24 @@
+import type { ComponentType } from 'react';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
 import Navbar from '@/components/Navbar';
-import Skills from '@/components/Skills';
+import Notes from '@/components/Notes';
+import Signals from '@/components/Signals';
 import Work from '@/components/Work';
+import { notes } from '@/lib/data';
+
+type NumberedSection = ComponentType<{ index: string }>;
+
+const sections: NumberedSection[] = [
+  Work,
+  ...(notes.length > 0 ? [Notes] : []),
+  Experience,
+  About,
+  Contact,
+];
 
 export default function Home() {
   return (
@@ -13,11 +26,13 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Experience />
-        <Work />
-        <Skills />
-        <Contact />
+        <Signals />
+        {sections.map((SectionBlock, i) => (
+          <SectionBlock
+            key={SectionBlock.name}
+            index={String(i + 1).padStart(2, '0')}
+          />
+        ))}
       </main>
       <Footer />
     </>

@@ -1,0 +1,47 @@
+app/sitemap.ts
+  s_140a8115b9f95b::t_b9dacfe0eed0e2 14-19
+public/tmii/aktor.js
+  s_140a8115b9f95b::t_de4bf3c3b2bddb 1-190
+public/tmii/app.js
+  s_140a8115b9f95b::t_c484ccc15c44d3 1-232
+public/tmii/cari.js
+  s_140a8115b9f95b::t_d368dc0f77b2bd 1-26
+public/tmii/data.js
+  s_140a8115b9f95b::t_309bf064289c48 1-203
+public/tmii/font.css
+  s_140a8115b9f95b::t_dbbe05de3440e4 1-5
+public/tmii/index.html
+  s_140a8115b9f95b::t_6239fb12b26ab7 1-147
+public/tmii/life.js
+  s_140a8115b9f95b::t_b1d4aec4b6fe6f 1-131
+public/tmii/models.js
+  s_140a8115b9f95b::t_d7a6618977fbd3 1-195
+public/tmii/musik.js
+  s_140a8115b9f95b::t_e12ca9fd621346 1-112
+public/tmii/nav.js
+  s_140a8115b9f95b::t_52970c47fe4740 1-69
+public/tmii/three.min.js
+  s_140a8115b9f95b::t_e70fbbf5cb1234 1-7
+public/tmii/trivia.js
+  s_140a8115b9f95b::t_11b13e34beca8b 1-122
+public/tmii/world.js
+  s_140a8115b9f95b::t_7b2cfa49fba0b5 1-217
+next.config.ts
+  s_140a8115b9f95b::t_f64489b97e0533 8-9,11-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "a459edb599422a4e144c7a4b397065ed81db9a45",
+  "prompts": {},
+  "sessions": {
+    "s_140a8115b9f95b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12cd5d8d-a9ce-4233-8641-b9b22015c3c2",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "dioas <dio.adhita@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+README.md
+  s_140a8115b9f95b::t_7deff4fe802e81 4,7-11,15,22,62,75-77,79,81,85-99,103-104,110,119-127,129-131,138-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "9a70f6790aaefbb3d29e59070548f12d109487bf",
+  "prompts": {},
+  "sessions": {
+    "s_140a8115b9f95b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12cd5d8d-a9ce-4233-8641-b9b22015c3c2",
+        "model": "unknown"
+      },
+      "human_author": "dioas <dio.adhita@gmail.com>"
+    }
+  }
+}

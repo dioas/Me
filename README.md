@@ -1,23 +1,25 @@
 # Dio Adhita Saputra — Portfolio
 
 Personal portfolio of **Dio Adhita Saputra**, Senior Frontend Developer.
-Built with **Next.js 15 (App Router)**, **TypeScript**, and **Tailwind CSS v4**,
+Built with **Next.js 16 (App Router)**, **TypeScript**, and **Tailwind CSS v4**,
 and shipped as a fully static site.
 
-Dark by default with a light theme, Geist throughout, and a bento grid whose
-tiles hold real artefacts — the site's own design tokens, the micro-frontend
-shell diagram, the performance number — rather than decoration.
+Light and colourful by default with a navy dark theme, Geist throughout, and interactive pieces that
+demonstrate the work instead of decorating it: a platform you can ship squads
+from, sliders wired to the site's own design tokens, and a before/after race for
+the performance number. `/tmii/` hosts a walkable 3D map of Taman Mini Indonesia
+Indah.
 
 ## Tech stack
 
-- [Next.js 15](https://nextjs.org/) — App Router, static export (`output: 'export'`)
+- [Next.js 16](https://nextjs.org/) — App Router, static export (`output: 'export'`)
 - [React 19](https://react.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS v4](https://tailwindcss.com/)
 
 ## Getting started
 
-> Requires **Node 18.18+** (Node 22 recommended — see `.nvmrc`).
+> Requires **Node 20.9+** (Node 22 recommended — see `.nvmrc`).
 
 ```bash
 nvm use            # picks up Node 22 from .nvmrc
@@ -57,6 +59,7 @@ components/     # Page sections & shared components
 lib/data.ts     # All portfolio content (edit here to update the site)
 CV/             # CV source (HTML) and the exported PDF
 public/         # Static assets (published CV, portrait)
+public/tmii/    # Jelajah TMII 3D, a standalone page served at /tmii/
 ```
 
 ## Editing content
@@ -69,25 +72,42 @@ Everything on the page comes from `lib/data.ts`:
 | `focus`        | The technology strip under the hero                          |
 | `metrics`      | The four-number strip under the hero                         |
 | `tokenRamp`    | The swatches in the design-system tile (each entry names a live CSS custom property) |
-| `architecture` | The shell/domain diagram in the architecture tile             |
+| `tokenDefaults` | Slider start values. Keep in sync with `--hue` and `--radius` in `app/globals.css` |
+| `architecture` | The five squads on the hero platform                          |
+| `tmii`         | The TMII 3D card and its navigation entry                     |
 | `perfMethods`  | The chips in the performance tile                             |
-| `caseStudies`  | The long-form work write-ups (problem, approach, outcome)     |
+| `caseStudies`  | The work write-ups: result, four steps, what it bought and cost. Each one's drawing is mapped by `index` in `components/Work.tsx` |
 | `sideProjects` | Publicly linkable projects                                    |
-| `roles`        | The compact employment history                                |
+| `roles`        | The employment history. `from`/`to` size the career bar       |
 | `notes`        | Writing. The Notes section only renders when this is non-empty, and section numbers renumber themselves |
 | `about`        | About copy                                                    |
+
+## Jelajah TMII 3D
+
+`public/tmii/` is a copy of the "Jelajah TMII 3D" Claude artifact: plain
+JavaScript and a vendored three.js r160, outside the Next.js bundle. The `.js`
+files and `font.css` are byte-identical to the artifact, so an update means
+copying them over again. Only `index.html` differs: exit links back to the
+portfolio, a favicon, and share tags.
+
+It is a full page rather than an iframe because its GPS mode only turns on over
+HTTPS at the top level. Opening hours, prices and events live in `data.js` and
+go stale, so check them now and then.
+
+`preview/*.webp` are screenshots of the map at four times of day, used by the
+card on the home page.
 
 ## Design system
 
 Semantic tokens (`--canvas`, `--surface`, `--line`, `--text`, `--muted`,
-`--accent`, …) are declared twice in `app/globals.css`: once on `:root` for the
-dark default and once on `.light`. Tailwind maps them through an
+`--accent`, …) are declared twice in `app/globals.css`: once on `:root` for dark
+and once on `.light`, the default. Tailwind maps them through an
 `@theme inline` block, so utilities such as `bg-canvas` and `text-muted`
 re-resolve when the theme class flips. Adding a colour means adding it in three
 places: `:root`, `.light`, and the `@theme inline` map.
 
 Depth comes from a hairline border plus a top-edge sheen (the `panel` utility),
-not drop shadows, which read cheap on near-black. Type is Geist for everything,
+not drop shadows. Type is Geist for everything,
 with Geist Mono carrying the technical voice through the `label` utility. Both
 are loaded as variable fonts via `next/font`.
 
@@ -96,23 +116,29 @@ accessibility is kept at 100.
 
 ### Theming
 
-Dark is the default for every first-time visitor. `prefers-color-scheme` is
-deliberately not consulted — light is opt-in through the toggle and remembered
-in `localStorage` from then on.
+Light is the default for every first-time visitor, because most visitors read on
+a normal screen in daylight and [NN/g advises against dark by
+default](https://www.nngroup.com/articles/dark-mode/) for a general audience.
+Dark is opt-in through the toggle and remembered in `localStorage`.
 
-`app/layout.tsx` inlines a small pre-paint script that reads that stored choice
-and adds `.light` before first paint, so a returning light-theme visitor never
-sees the dark default flash. `<html>` carries
+Every colour derives from `--hue` in OKLCH. Lightness is fixed per token, so text
+contrast holds as the hue slider turns. The supporting colours are offsets from
+the same hue (`hueShifts` in `lib/data.ts`, `--pop` in the CSS). `.field`
+re-declares the tokens for a solid accent area such as Contact.
+
+`<html>` is rendered with `.light`, and `app/layout.tsx` inlines a small pre-paint
+script that removes it for visitors who chose dark, so they never see a flash.
+`<html>` carries
 `suppressHydrationWarning` because that script mutates a server-rendered
 attribute. `ThemeToggle` swaps the icon in pure CSS off the `light:` variant
 rather than component state, which keeps it correct before hydration.
 
 ### Motion
 
-Section entrances use `Reveal`, an IntersectionObserver wrapper. The hidden
-state is gated behind `@media (scripting: enabled)`, so content is never
-invisible when JavaScript does not run, and `prefers-reduced-motion` collapses
-all transitions.
+Section entrances and the progress line in the navigation are CSS scroll-driven
+animations behind `@supports`, so browsers without them, and visitors without
+JavaScript, simply see the content. The theme switch uses a view transition, and
+case studies are native `<details>`. `prefers-reduced-motion` collapses all of it.
 
 ## Updating the CV
 

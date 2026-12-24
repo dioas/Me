@@ -1,0 +1,81 @@
+app/globals.css
+  s_140a8115b9f95b::t_a6e1aa4c44fc6c 11-12,34-52,58-59,61-88,143,159-165,184-327,329,331-411,413,419-545,548
+app/icon.svg
+  s_140a8115b9f95b::t_ce6d93c817a197 2
+app/layout.tsx
+  s_140a8115b9f95b::t_af3649bf08c504 44-46,54
+app/page.tsx
+  s_140a8115b9f95b::t_333e6faffdcb49 9,18
+components/About.tsx
+  s_140a8115b9f95b::t_bb779210cae145 2,21
+components/Contact.tsx
+  s_140a8115b9f95b::t_3621578c482799 3-10,42,45,49,56-61,64-70
+components/CopyButton.tsx
+  s_140a8115b9f95b::t_868f5ae1e074ad 1-30
+components/Experience.tsx
+  s_140a8115b9f95b::t_de547c54fdf60b 1-2,6-15,18-47,52-54,56-63,67-83
+components/Footer.tsx
+  s_140a8115b9f95b::t_60bfc47d00e720 6
+components/Hero.tsx
+  s_140a8115b9f95b::t_8b98c53366f4d5 4-5,9,14,16-25,27-29,31-33,35-52
+components/Icons.tsx
+  s_140a8115b9f95b::t_30ac8b85620a27 80-95
+components/LoadingVisual.tsx
+  s_140a8115b9f95b::t_a0077a570a1109 1-109
+components/LocalTime.tsx
+  s_140a8115b9f95b::t_cd899f9440f4e0 1-23
+components/Navbar.tsx
+  s_140a8115b9f95b::t_62b49fac6431a8 5-6,12,21-38,54,78-79,84-90,143-149,152-155
+components/PerfRace.tsx
+  s_140a8115b9f95b::t_6a17f37ec671a7 1-45
+components/Platform.tsx
+  s_140a8115b9f95b::t_4d287bbdf690ea 1-154
+components/ReleaseVisual.tsx
+  s_140a8115b9f95b::t_d2e261de36c65c 1-90
+components/Reveal.tsx
+  s_140a8115b9f95b::t_72f83e2bf7caeb 1,7,14,17
+components/Section.tsx
+  s_140a8115b9f95b::t_aea36c63456312 8,17,21-22
+components/Segmented.tsx
+  s_140a8115b9f95b::t_895b74a2b677d0 1-40
+components/SideProjects.tsx
+  s_140a8115b9f95b::t_4fbff01547ad7b 1-45
+components/Signals.tsx
+  s_140a8115b9f95b::t_1b87c03a88d501 2-3,5,11,17-29,31,38,40-41,47,50,53,57-66,68-69
+components/Spotlight.tsx
+  s_140a8115b9f95b::t_14e334f029aded 1-23
+components/StepIcon.tsx
+  s_140a8115b9f95b::t_75f513d73374d8 1-34
+components/SystemVisual.tsx
+  s_140a8115b9f95b::t_151e509a6905ad 1-166
+components/ThemeToggle.tsx
+  s_140a8115b9f95b::t_7ecfc6081a1c57 3,6-10,12-22
+components/TmiiPreview.tsx
+  s_140a8115b9f95b::t_6a062babc667aa 1-102
+components/TokenPlayground.tsx
+  s_140a8115b9f95b::t_6bd337f5a6a9b5 1-81
+components/VisualFrame.tsx
+  s_140a8115b9f95b::t_f01630aedaa849 1-33
+components/Work.tsx
+  s_140a8115b9f95b::t_78d362125684a8 1-5,8-15,19,23,38,41-42,46-67,69-87,89-90,92-103,106,108-125
+lib/data.ts
+  s_140a8115b9f95b::t_5682f5a5079cdf 44,47-51,63-76,83-86,97-122,124-125,133-158,160-161,170-195,197-198,214,220-239,244-246,248,256-262,268-271,277-280,286-288
+lib/useOnceVisible.ts
+  s_140a8115b9f95b::t_8b204ed167ea35 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "d59f5c3e34181f7215337891b3406607e7eab612",
+  "prompts": {},
+  "sessions": {
+    "s_140a8115b9f95b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12cd5d8d-a9ce-4233-8641-b9b22015c3c2",
+        "model": "unknown"
+      },
+      "human_author": "dioas <dio.adhita@gmail.com>"
+    }
+  }
+}

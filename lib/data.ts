@@ -37,15 +37,19 @@ export const metrics = [
 export const tokenRamp = [
   { name: 'canvas', variable: '--canvas' },
   { name: 'surface', variable: '--surface' },
-  { name: 'raised', variable: '--raised' },
   { name: 'line', variable: '--line' },
   { name: 'muted', variable: '--muted' },
   { name: 'text', variable: '--text' },
   { name: 'accent', variable: '--accent' },
+  { name: 'pop', variable: '--pop' },
 ];
 
+export const tokenDefaults = { hue: 262, radius: 14 };
+
+/** Hue offsets from --hue, so the whole palette turns with the slider. */
+export const hueShifts = [0, 128, 183, -100, 75];
+
 export const architecture = {
-  shell: 'App shell — routing · auth · design-system runtime',
   domains: ['Flights', 'Hotels', 'Trains', 'Events', 'Account'],
 };
 
@@ -56,15 +60,30 @@ export const perfMethods = [
   'Field Core Web Vitals',
 ];
 
+export type StepIconName =
+  | 'swatch'
+  | 'contract'
+  | 'book'
+  | 'merge'
+  | 'split'
+  | 'shell'
+  | 'share'
+  | 'gauge'
+  | 'server'
+  | 'layers'
+  | 'search'
+  | 'phone';
+
 export type CaseStudy = {
   index: string;
   title: string;
   org: string;
   period: string;
   standfirst: string;
-  problem: string;
-  approach: string[];
-  outcome: string;
+  result: { value: string; label: string };
+  steps: { icon: StepIconName; title: string; body: string }[];
+  gain: string;
+  cost: string;
   stack: string[];
 };
 
@@ -75,17 +94,35 @@ export const caseStudies: CaseStudy[] = [
     org: 'tiket.com',
     period: '2020 – present',
     standfirst:
-      'One of the initiating engineers on the company design system, from the token layer up to the components now running across internal and customer-facing apps.',
-    problem:
-      'Flights, hotels, trains and events each carried their own buttons, date pickers and form patterns. Every new surface restarted the same interface decisions, and the drift between squads was permanent rather than occasional.',
-    approach: [
-      'Settled the token layer first — colour, type and spacing as the contract — so components had something stable to compose against.',
-      'Designed the component API surface before writing components, treating it as a public interface that would be expensive to change later.',
-      'Documented everything in Storybook with strict typing and visual regression, so adoption did not depend on me being in the room to explain it.',
-      'Ran the migration alongside product delivery rather than asking for a freeze, which meant accepting a long tail of legacy patterns.',
+      'One of the initiating engineers, from the token layer up to the components.',
+    result: {
+      value: '5 squads',
+      label: 'start new screens from one system, in internal and customer-facing apps',
+    },
+    steps: [
+      {
+        icon: 'swatch',
+        title: 'Tokens first',
+        body: 'Colour, type and spacing agreed before any component.',
+      },
+      {
+        icon: 'contract',
+        title: 'API before code',
+        body: 'Props designed as a public contract, because changing them later is expensive.',
+      },
+      {
+        icon: 'book',
+        title: 'Documented and tested',
+        body: 'Storybook, strict types and visual regression, so adoption never waited on me.',
+      },
+      {
+        icon: 'merge',
+        title: 'Migrated while shipping',
+        body: 'Rolled out alongside product work, with no feature freeze.',
+      },
     ],
-    outcome:
-      'Reusable components adopted across multiple internal and customer-facing applications. New surfaces now start from the system instead of from scratch.',
+    gain: 'Adoption without a freeze',
+    cost: 'A long tail of legacy patterns',
     stack: ['React', 'TypeScript', 'Storybook', 'SCSS'],
   },
   {
@@ -93,18 +130,35 @@ export const caseStudies: CaseStudy[] = [
     title: 'Letting five teams deploy without a release train',
     org: 'tiket.com',
     period: '2021 – present',
-    standfirst:
-      'A micro-frontend architecture on Webpack Module Federation, drawn around product domains rather than technical layers.',
-    problem:
-      'A single frontend deployment coupled every team to the same release. One squad running late held everyone else back, and the cost of that coordination grew with each team added.',
-    approach: [
-      'Split on product domain boundaries rather than technical layers, so a team owns a whole user journey instead of a slice of the stack.',
-      'Built a shared shell that owns routing, auth and the design system runtime, keeping the seams invisible to users.',
-      'Pinned and shared the heavy dependencies so five independently built bundles do not ship five copies of React.',
-      'Accepted a slightly larger total payload in exchange for release independence, then put a performance budget in CI to keep that trade honest.',
+    standfirst: 'A micro-frontend architecture on Webpack Module Federation.',
+    result: {
+      value: '5 teams',
+      label: 'build, version and release their part of the app on their own',
+    },
+    steps: [
+      {
+        icon: 'split',
+        title: 'Split by product',
+        body: 'A team owns a whole user journey, not a slice of the stack.',
+      },
+      {
+        icon: 'shell',
+        title: 'One shared shell',
+        body: 'Routing, auth and the design system live in one place, so users never see the seams.',
+      },
+      {
+        icon: 'share',
+        title: 'One copy of React',
+        body: 'Heavy dependencies are pinned and shared across five separate bundles.',
+      },
+      {
+        icon: 'gauge',
+        title: 'Budget in CI',
+        body: 'A performance budget keeps the extra payload honest.',
+      },
     ],
-    outcome:
-      'Five product teams build, version and release their areas of the app independently.',
+    gain: 'Release independence',
+    cost: 'A slightly larger total payload',
     stack: ['Webpack 5', 'Module Federation', 'React', 'Next.js', 'Docker'],
   },
   {
@@ -113,26 +167,42 @@ export const caseStudies: CaseStudy[] = [
     org: 'tiket.com',
     period: '2022 – present',
     standfirst:
-      'Platform-wide performance work on a flow that is data heavy by nature and mostly used on mid-range Android over mobile data.',
-    problem:
-      'Travel search is expensive: large result sets, third-party scripts, and a funnel where every extra second costs conversion. The slow paths were spread across the platform rather than concentrated in one bad page.',
-    approach: [
-      'Server-rendered what mattered above the fold and deferred the rest, so the funnel became useful before it became complete.',
-      'Split bundles at the route level and lazy loaded everything below the fold.',
-      'Audited the bundle for duplicated and oversized dependencies, which is usually where the easy weight hides.',
-      'Tracked Core Web Vitals in the field rather than lab scores, because the lab never sees a mid-range phone on a bad connection.',
+      'A data-heavy flow, mostly used on mid-range Android over mobile data.',
+    result: {
+      value: '~40%',
+      label: 'less page load time, with Core Web Vitals improving across the platform',
+    },
+    steps: [
+      {
+        icon: 'server',
+        title: 'Server-render the top',
+        body: 'What matters above the fold arrives ready to use.',
+      },
+      {
+        icon: 'layers',
+        title: 'Load the rest later',
+        body: 'Bundles split per route, everything below the fold lazy loaded.',
+      },
+      {
+        icon: 'search',
+        title: 'Audit the bundle',
+        body: 'Hunted down duplicated and oversized dependencies.',
+      },
+      {
+        icon: 'phone',
+        title: 'Measure real phones',
+        body: 'Core Web Vitals from the field. The lab never sees a bad connection.',
+      },
     ],
-    outcome:
-      'Around 40% reduction in page load time, with Core Web Vitals improving across the platform.',
+    gain: 'A page that is useful sooner',
+    cost: 'Below the fold arrives last',
     stack: ['Next.js', 'Webpack', 'React'],
   },
 ];
 
 export type SideProject = {
   title: string;
-  standfirst: string;
   description: string;
-  stack: string[];
   href: string;
   hrefLabel: string;
 };
@@ -140,21 +210,42 @@ export type SideProject = {
 export const sideProjects: SideProject[] = [
   {
     title: 'LRT Jabodebek Route & Schedule',
-    standfirst: 'Live · public',
     description:
-      'A web app for checking the next LRT Jabodebek departure, plus full schedules, routes and fares. Built because working out when the next train actually leaves was harder than it needed to be. Small, fast, and the one piece of my work anyone can open.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+      'A web app for checking the next LRT Jabodebek departure, plus full schedules, routes and fares. Built because working out when the next train actually leaves was harder than it needed to be.',
     href: 'https://lrtroute.my.id/',
     hrefLabel: 'lrtroute.my.id',
   },
 ];
 
+/** Served as its own static page from public/tmii, outside the Next.js app. */
+export const tmii = {
+  title: 'Jelajah TMII 3D',
+  navLabel: 'TMII 3D',
+  href: '/tmii/',
+  description:
+    'An unofficial 3D map of Taman Mini Indonesia Indah, the Jakarta park of regional pavilions. Walk it like an open-world game, search for a place, then follow the route there. Opening hours, ticket prices and events are built in. The map itself is in Indonesian.',
+  facts: [
+    { value: '103', label: 'Places to find' },
+    { value: '33', label: 'Regional pavilions' },
+    { value: '4', label: 'Ways to get around' },
+  ],
+  scenes: [
+    { value: 'pagi', label: 'Dawn' },
+    { value: 'siang', label: 'Day' },
+    { value: 'senja', label: 'Dusk' },
+    { value: 'malam', label: 'Night' },
+  ],
+} as const;
+
 export type Role = {
   role: string;
   company: string;
   period: string;
-  current?: boolean;
+  /** Decimal years, for the proportional career bar. */
+  from: number;
+  to?: number;
   note: string;
+  highlights?: { value: string; label: string }[];
 };
 
 export const roles: Role[] = [
@@ -162,26 +253,39 @@ export const roles: Role[] = [
     role: 'Senior Frontend Developer',
     company: 'tiket.com',
     period: 'Oct 2019 – Present',
-    current: true,
-    note: "Beyond the work above: built the event organiser partner portal with realtime QR scanning that clears thousands of redemptions a day, held test coverage above 80% behind automated CI/CD which halved the defects reaching production, and mentor juniors on the team's frontend and code review standards.",
+    from: 2019.75,
+    note: 'Beyond the work above: built the partner portal event organisers use to scan tickets, and mentor juniors on frontend and code review standards.',
+    highlights: [
+      { value: '1,000s', label: 'QR redemptions a day' },
+      { value: '80%+', label: 'test coverage in CI/CD' },
+      { value: 'Half', label: 'the defects reaching production' },
+    ],
   },
   {
     role: 'Frontend Developer',
     company: 'Urbanhire',
     period: 'Oct 2017 – Oct 2019',
-    note: 'Recruitment platform features used by more than 100 companies to run their hiring. Helped set the frontend coding and review standards, and cut page load time across the main product surfaces.',
+    from: 2017.75,
+    to: 2019.75,
+    note: 'Recruitment platform features. Helped set the frontend coding and review standards, and cut page load time across the main product surfaces.',
+    highlights: [{ value: '100+', label: 'companies hiring on it' }],
   },
   {
     role: 'Frontend Developer',
     company: 'IndoTrading.com',
     period: 'Dec 2015 – Oct 2017',
-    note: 'Responsive interfaces for a B2B marketplace connecting Indonesian SMEs with international buyers. A lot of the work went into performance and on-page SEO, where organic search was the whole growth channel.',
+    from: 2015.92,
+    to: 2017.75,
+    note: 'Responsive interfaces for a B2B marketplace connecting Indonesian SMEs with international buyers. Much of it was performance and on-page SEO.',
+    highlights: [{ value: 'SEO', label: 'was the whole growth channel' }],
   },
   {
     role: 'Graphic Web Designer',
     company: 'Sukamol',
     period: 'Nov 2014 – Oct 2015',
-    note: 'Web design and visual assets for client projects at a creative studio, then building them out as working frontend interfaces.',
+    from: 2014.83,
+    to: 2015.75,
+    note: 'Web design and visual assets for a creative studio, then building them out as working interfaces.',
   },
 ];
 

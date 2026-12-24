@@ -5,6 +5,7 @@ type SectionProps = {
   index: string;
   label: string;
   title?: string;
+  className?: string;
   children: ReactNode;
 };
 
@@ -13,11 +14,12 @@ export default function Section({
   index,
   label,
   title,
+  className = '',
   children,
 }: SectionProps) {
   return (
-    <section id={id} className="border-t border-line">
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-28">
+    <section id={id} className={`border-t border-line ${className}`}>
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-28">
         <div className="flex items-center gap-4">
           <span className="label text-accent-text">{index}</span>
           <span aria-hidden className="h-px flex-1 bg-line" />

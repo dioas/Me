@@ -8,6 +8,8 @@
    through --color-canvas, which would freeze at the :root value. */
 @theme inline {
   --color-canvas: var(--canvas);
+  --color-wash: var(--wash);
+  --color-pop: var(--pop);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-line: var(--line);
@@ -29,37 +31,61 @@
 :root {
   color-scheme: dark;
 
-  --canvas: #08090a;
-  --surface: #0e1011;
-  --raised: #16181b;
-  --line: #202326;
-  --line-strong: #2c3034;
-  --text: #f5f6f7;
-  --muted: #9ba1a9;
-  --dim: #767c85;
-  --accent: #5b6cff;
-  --accent-text: #97a3ff;
-  --accent-soft: rgb(91 108 255 / 0.14);
-  --grid-dot: rgb(255 255 255 / 0.11);
-  --sheen: rgb(255 255 255 / 0.045);
+  --hue: 262;
+  --radius: 14px;
+  --canvas: oklch(0.22 0.04 var(--hue));
+  --wash: oklch(0.26 0.06 var(--hue));
+  --surface: oklch(0.265 0.045 var(--hue));
+  --raised: oklch(0.31 0.05 var(--hue));
+  --line: oklch(0.36 0.045 var(--hue));
+  --line-strong: oklch(0.46 0.05 var(--hue));
+  --text: oklch(0.975 0.006 var(--hue));
+  --muted: oklch(0.83 0.025 var(--hue));
+  --dim: oklch(0.76 0.03 var(--hue));
+  --accent: oklch(0.505 0.21 var(--hue));
+  --accent-text: oklch(0.8 0.11 var(--hue));
+  --accent-soft: oklch(0.6 0.2 var(--hue) / 0.24);
+  --pop: oklch(0.86 0.17 calc(var(--hue) + 183));
+  --tint-l: 0.88;
+  --tint-c: 0.08;
+  --grid-dot: rgb(255 255 255 / 0.13);
+  --sheen: rgb(255 255 255 / 0.03);
 }
 
 .light {
   color-scheme: light;
 
-  --canvas: #fbfbfa;
+  --canvas: #ffffff;
+  --wash: oklch(0.955 0.03 var(--hue));
   --surface: #ffffff;
-  --raised: #f4f4f2;
-  --line: #e4e4e1;
-  --line-strong: #d3d3cf;
-  --text: #0a0a0a;
-  --muted: #5a5c60;
-  --dim: #6b6e72;
-  --accent: #3a45d9;
-  --accent-text: #2f39c4;
-  --accent-soft: rgb(58 69 217 / 0.09);
-  --grid-dot: rgb(10 10 10 / 0.14);
-  --sheen: rgb(10 10 10 / 0.025);
+  --raised: oklch(0.965 0.014 var(--hue));
+  --line: oklch(0.91 0.02 var(--hue));
+  --line-strong: oklch(0.83 0.035 var(--hue));
+  --text: oklch(0.22 0.045 var(--hue));
+  --muted: oklch(0.43 0.035 var(--hue));
+  --dim: oklch(0.49 0.035 var(--hue));
+  --accent: oklch(0.5 0.22 var(--hue));
+  --accent-text: oklch(0.44 0.19 var(--hue));
+  --accent-soft: oklch(0.5 0.22 var(--hue) / 0.11);
+  --tint-l: 0.94;
+  --tint-c: 0.05;
+  --grid-dot: oklch(0.5 0.1 var(--hue) / 0.22);
+  --sheen: transparent;
+}
+
+/* A solid accent area. Re-declares the tokens, so components inside follow. */
+.field {
+  --canvas: oklch(0.43 0.19 var(--hue));
+  --surface: oklch(0.47 0.19 var(--hue));
+  --raised: oklch(0.37 0.16 var(--hue));
+  --line: oklch(0.58 0.16 var(--hue));
+  --line-strong: oklch(0.68 0.13 var(--hue));
+  --text: #ffffff;
+  --muted: oklch(0.97 0.015 var(--hue));
+  --dim: oklch(0.95 0.02 var(--hue));
+  --accent-text: oklch(0.97 0.05 calc(var(--hue) + 183));
+  background-color: var(--canvas);
+  color: var(--text);
 }
 
 @layer base {
@@ -114,7 +140,7 @@
 @utility panel {
   position: relative;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background-color: var(--surface);
   background-image: linear-gradient(to bottom, var(--sheen), transparent 120px);
 }
@@ -128,6 +154,13 @@
     border-color: var(--line-strong);
     transform: translateY(-2px);
   }
+}
+
+@utility tinted {
+  --text: #10142a;
+  --muted: #3b4262;
+  background-color: oklch(var(--tint-l) var(--tint-c) calc(var(--hue) + var(--shift)));
+  color: var(--text);
 }
 
 @utility dot-grid {
@@ -148,27 +181,371 @@
   }
 }
 
-/* Gated on scripting so content is never hidden when the observer cannot run. */
-@media (scripting: enabled) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.6s var(--ease-out-expo),
-      transform 0.6s var(--ease-out-expo);
+@utility slider {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  appearance: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
   }
 
-  .reveal.is-visible {
+  &::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--text);
+    border-radius: 50%;
+    background: var(--accent);
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--text);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+@utility slider-hue {
+  background: linear-gradient(to right in oklch longer hue, oklch(0.7 0.16 0), oklch(0.7 0.16 360));
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(var(--accent-text) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(190px circle at var(--x, 50%) var(--y, 0), black, transparent);
+  transition: opacity 0.4s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  :hover > .spotlight {
+    opacity: 0.9;
+  }
+}
+
+.platform polygon {
+  stroke: var(--canvas);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: fill 0.35s var(--ease-out-expo);
+}
+
+.platform-slab {
+  .face-top {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+  }
+  .face-left {
+    fill: var(--line-strong);
+  }
+  .face-right {
+    fill: var(--line);
+  }
+}
+
+.platform .platform-slot {
+  fill: none;
+  stroke: var(--dim);
+  stroke-dasharray: 5 6;
+}
+
+.platform-block {
+  --h: calc(var(--hue) + var(--shift));
+  --chroma: 0.115;
+  cursor: pointer;
+
+  &:hover,
+  &.is-lit {
+    --chroma: 0.17;
+  }
+  .face-top {
+    fill: oklch(0.86 var(--chroma) var(--h));
+  }
+  .face-left {
+    fill: oklch(0.76 var(--chroma) var(--h));
+  }
+  .face-right {
+    fill: oklch(0.64 var(--chroma) var(--h));
+  }
+}
+
+.platform .platform-ring {
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.platform-label {
+  font: 560 20px var(--font-sans);
+  letter-spacing: -0.02em;
+  fill: #10142a;
+}
+
+.platform-version {
+  font: 500 14px var(--font-mono);
+  fill: #10142a;
+}
+
+.is-shipping .platform-body {
+  animation: ship 0.95s var(--ease-out-expo);
+}
+
+.is-shipping .platform-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ship-ring 0.9s 0.35s var(--ease-out-expo) both;
+}
+
+@keyframes ship {
+  30% {
+    transform: translateY(-46px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  62% {
+    transform: translateY(0);
+  }
+  76% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes ship-ring {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+.morph {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: all 0.6s var(--ease-out-expo);
+}
+
+.release-lane {
+  --h: calc(var(--hue) + var(--shift));
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.release-work,
+.release-wait,
+.release-next {
+  position: absolute;
+  inset-block: 5px;
+  border-radius: 5px;
+  transition:
+    width 0.7s var(--ease-out-expo),
+    background-color 0.4s;
+}
+
+.release-work {
+  background-color: oklch(0.8 0.13 var(--h));
+}
+
+.release-next {
+  background-color: oklch(0.8 0.13 var(--h) / 0.4);
+}
+
+.release-wait {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--line-strong) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+.release-tick {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--canvas);
+  background-color: var(--text);
+  transform: translate(-50%, -50%);
+  transition: left 0.7s var(--ease-out-expo);
+}
+
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px clamp(7px, 2vw, 12px);
+  border: 5px solid var(--text);
+  border-radius: 24px;
+  background-color: var(--canvas);
+}
+
+.phone-part {
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease-out-expo);
+
+  &.is-loaded {
     opacity: 1;
     transform: none;
   }
 }
 
+.phone-spinner {
+  position: absolute;
+  inset: 0;
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  border: 3px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.phone-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  font-size: 0.75rem;
+  background-color: var(--raised);
+
+  i {
+    width: 34px;
+    height: 34px;
+    border-radius: 5px;
+    background-color: oklch(0.8 0.13 calc(var(--hue) + 183));
+  }
+}
+
+.career-bar {
+  display: block;
+  height: 14px;
+  border-radius: 5px;
+  background-color: oklch(0.8 0.13 calc(var(--hue) + var(--shift)));
+}
+
+.career-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: oklch(0.8 0.13 calc(var(--hue) + var(--shift)));
+}
+
+.race-bar {
+  transform-origin: left;
+  animation: race linear both;
+}
+
+@keyframes race {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+details {
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s var(--ease-out-expo),
+      content-visibility 0.45s allow-discrete;
+  }
+  &[open]::details-content {
+    height: auto;
+  }
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: theme-wipe 0.6s var(--ease-out-expo);
+}
+
+@keyframes theme-wipe {
+  from {
+    clip-path: circle(0 at var(--wipe-x) var(--wipe-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--wipe-x) var(--wipe-y));
+  }
+}
+
+/* Scroll-driven, so browsers without support simply show the content. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0px entry 180px;
+  }
+
+  .scroll-progress {
+    animation: progress linear both;
+    animation-timeline: scroll();
+  }
+}
+
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+    animation: none;
   }
 
   html {

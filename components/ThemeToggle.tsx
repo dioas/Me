@@ -1,11 +1,25 @@
 'use client';
 
+import type { MouseEvent } from 'react';
 import { MoonIcon, SunIcon } from './Icons';
 
+function flipTheme() {
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+}
+
 export default function ThemeToggle() {
-  const toggle = () => {
-    const isLight = document.documentElement.classList.toggle('light');
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || !document.startViewTransition) {
+      flipTheme();
+      return;
+    }
+    const box = e.currentTarget.getBoundingClientRect();
+    const { style } = document.documentElement;
+    style.setProperty('--wipe-x', `${box.left + box.width / 2}px`);
+    style.setProperty('--wipe-y', `${box.top + box.height / 2}px`);
+    document.startViewTransition(flipTheme);
   };
 
   return (

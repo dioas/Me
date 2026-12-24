@@ -1,4 +1,5 @@
 import { about, education, profile } from '@/lib/data';
+import LocalTime from './LocalTime';
 import Reveal from './Reveal';
 import Section from './Section';
 
@@ -17,7 +18,7 @@ export default function About({ index }: { index: string }) {
             <dt className="label">Based in</dt>
             <dd className="mt-2">{profile.location}</dd>
             <dd className="mt-1 text-sm text-dim">
-              {profile.timezone} — a full working day of overlap with Singapore,
+              <LocalTime /> there now, {profile.timezone} — a full working day of overlap with Singapore,
               most of a morning with Europe.
             </dd>
           </div>

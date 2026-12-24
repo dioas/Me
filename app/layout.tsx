@@ -41,10 +41,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-// Dark is the default for everyone; light is opt-in through the toggle, so the
-// system preference is deliberately not consulted. Runs before paint so a
-// returning light-theme visitor never sees the dark default flash.
-const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}`;
+// Light is the default for everyone; dark is opt-in through the toggle. Runs
+// before paint so a returning dark-theme visitor never sees the light default.
+const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -52,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`light ${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>

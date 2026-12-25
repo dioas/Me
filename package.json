@@ -5,8 +5,7 @@
   "description": "Personal portfolio of Dio Adhita Saputra, Senior Frontend Developer",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "next build"
   },
   "dependencies": {
     "next": "^16.5.3",

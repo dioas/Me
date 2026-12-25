@@ -1,0 +1,39 @@
+public/tmii/aktor.js
+  s_140a8115b9f95b::t_7b921e14875319 111,185
+public/tmii/app.js
+  s_140a8115b9f95b::t_08c8a728474d4e 4,21-22,31-33,35-41,43-44,48,58-66,68-72,80-91,96,104-107,111-118,120-123,125-126,129-139,141-161,164,167-168,170,172,180,182-184,187,192-193,200,205,209,211-212,214,216,224,228-229,235,254-257,259
+public/tmii/cari.js
+  s_140a8115b9f95b::t_e3ab12b7f4d15b 6,16,21,23
+public/tmii/data.js
+  s_140a8115b9f95b::t_a47ecd080d389b 30,37,39,48,62,68-69,80-81,83,85-86,138-139,155,159-166,174,208-209
+public/tmii/denah.js
+  s_140a8115b9f95b::t_b5ce8a2af17c9a 1-60
+public/tmii/index.html
+  s_140a8115b9f95b::t_b02a708b3d477e 20,36,38-58,63-66,70-112,114-129,133,138,140,158
+public/tmii/life.js
+  s_140a8115b9f95b::t_10a164b66413ca 41-53,57,134
+public/tmii/models.js
+  s_140a8115b9f95b::t_0a05b6950e2c85 89,107,141-146
+public/tmii/nav.js
+  s_140a8115b9f95b::t_c909eda36efe2c 60-63
+public/tmii/trivia.js
+  s_140a8115b9f95b::t_7cfa58f7bb2602 49,55
+public/tmii/world.js
+  s_140a8115b9f95b::t_0f55c8fe4d756c 21,76,86,93,97-98,100,191-195,218,221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "092c499d8f96e9f968d45085c0036babea3b6221",
+  "prompts": {},
+  "sessions": {
+    "s_140a8115b9f95b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12cd5d8d-a9ce-4233-8641-b9b22015c3c2",
+        "model": "unknown"
+      },
+      "human_author": "dioas <dio.adhita@gmail.com>"
+    }
+  }
+}

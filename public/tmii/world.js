@@ -17,8 +17,8 @@ const W=(()=>{
  const GU=-30,GV=10,GW=2200,GH=1150;
  const strokePath=(g,k,w)=>{g.lineWidth=w;g.beginPath();const q=k.split(' ').map(i=>NODES[i]);g.moveTo(...q[0]);q.slice(1).forEach(p=>g.lineTo(...p));g.stroke()};
  const poly=(g,P)=>{g.beginPath();g.moveTo(...P[0]);P.slice(1).forEach(p=>g.lineTo(...p));g.closePath()};
- const PAVE=[[362,441,90,92],[362,646,90,102],[201,808,146,163],[459,191,170,227],[362,301,81,125],[1788,398,183,63]];
- const doorway=(g,w)=>{g.lineWidth=w;g.beginPath();for(const p of PLACES){if(p.nav&&!p.arah)continue;g.moveTo(p.door[0]+CX,p.door[1]+CZ);g.lineTo(...(p.arah?p.nav:p.p))}g.stroke()};
+ const PAVE=[[362,441,90,92],[362,646,90,102],[201,808,146,163],[459,191,170,227],[362,301,81,125],[1788,398,183,63],[1704,756,48,28]];
+ const doorway=(g,w)=>{g.lineWidth=w;g.beginPath();for(const p of PLACES){if(p.nav&&!p.arah&&!p.tapak)continue;g.moveTo(p.door[0]+CX,p.door[1]+CZ);g.lineTo(...(p.nav||p.p))}g.stroke()};
  function ground(size){const c=document.createElement('canvas');c.width=size;c.height=Math.round(size*GH/GW);const g=c.getContext('2d'),k=size/GW;g.scale(k,k);g.translate(-GU,-GV);
   g.fillStyle='#86b950';g.fillRect(GU,GV,GW,GH);
   _seed=11;for(let i=0;i<900;i++){const x=GU+rnd()*GW,y=GV+rnd()*GH,r=12+rnd()*60,q=g.createRadialGradient(x,y,0,x,y,r);const h=rnd()<.5?'120,170,64':rnd()<.5?'158,200,98':'100,152,58';q.addColorStop(0,`rgba(${h},.34)`);q.addColorStop(1,`rgba(${h},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
@@ -192,7 +192,9 @@ const W=(()=>{
  // yang terlalu jauh untuk terlihat jelas tidak digambar; di mode ringan jaraknya lebih pendek
  const jauh=view=>{const cx=cam.position.x,cz=cam.position.z,D=cam.position.distanceTo(view.tar);for(const p of PH){const d=Math.max(0,p.x0-cx,cx-p.x1);p.m.visible=view.map?!(MOB||LT)||p.t<3||D<520:p.t===3?d<(LT?120:MOB?330:9999):d<(LT?430:MOB?1000:9999)}for(const p of PLACES)if(p.g)p.g.visible=!LT||view.map||view.gx!==undefined||p.H>38||Math.hypot(p.x-cx,p.z-cz)<620};
  const ringan=v=>{LT=v;PR=Math.min(devicePixelRatio||1,v?1:MOB?1.5:1.75);R.setPixelRatio(PR);sun.castShadow=!v;size();ku=0};
- function step(dt,t,P,view){if(!(ku++%12))jauh(view);
+ // peta dari jauh di HP: benda sangat kecil tidak digambar, karena memang tidak kelihatan
+ let kecil=null,kcl=false;const sembunyi=y=>{if(y===kcl)return;kcl=y;if(!kecil){kecil=[];const pk=new Set(picks);for(const q of[bea,av])if(q&&q.traverse)q.traverse(m=>pk.add(m));S.traverse(m=>{if(!m.isMesh||pk.has(m)||!m.geometry.attributes.position)return;const g=m.geometry;if(!g.boundingSphere)g.computeBoundingSphere();if(!(g.boundingSphere.radius*m.getWorldScale(new T.Vector3()).x<11))return;const n=(g.index?g.index.count:g.attributes.position.count)/3;if(n<220&&(!m.isInstancedMesh||n*m.count<400))kecil.push(m)})}for(const m of kecil)m.layers.set(y?1:0)};
+ function step(dt,t,P,view){if(!(ku++%12)){jauh(view);if(MOB||LT||kcl)sembunyi((MOB||LT)&&!!view.map&&cam.position.distanceTo(view.tar)>760)}
   U.uT.value=CALM?t*.35:t;if(MOB)R.shadowMap.needsUpdate=(shf=(shf+1)%3)===0;mixT(dt);U.uP.value.set(view.gx??P.x,view.gz??P.z);
   const D=cam.position.distanceTo(view.tar),want=view.map?Math.min(1150,Math.max(200,D*.95)):Math.max(120,Math.min(260,D*2.4));
   if(Math.abs(want-half)>half*.12+1){half=want;const c=sun.shadow.camera;c.left=c.bottom=-half;c.right=c.top=half;c.near=10;c.far=half*4+500;c.updateProjectionMatrix()}
@@ -216,7 +218,7 @@ const W=(()=>{
  }
  const size=()=>{const r=cv.parentElement.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.fov=r.width<r.height?64:52;cam.updateProjectionMatrix()};
  let slow=0;const perf=dt=>{if(dt>(LT?.06:.04))slow++;else slow=Math.max(0,slow-.5);if(slow<45)return;slow=0;if(!LT&&PR>1.05){PR=Math.max(1,PR*.75);R.setPixelRatio(PR);size()}else if(!LT){ringan(true);return true}else if(PR>.75){PR=Math.max(.75,PR*.8);R.setPixelRatio(PR);size()}};
- const inLake=(x,z)=>{for(const k in LAKES){const P=LAKES[k].w;let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}if(c)return true}return false};
+ const inLake=(x,z)=>{{const[A,C]=JEMBATAN,dx=C[0]-A[0],dz=C[1]-A[1],k=((x+CX-A[0])*dx+(z+CZ-A[1])*dz)/(dx*dx+dz*dz);if(k>-.05&&k<1.05&&Math.hypot(A[0]+dx*k-x-CX,A[1]+dz*k-z-CZ)<3)return false}for(const k in LAKES){const P=LAKES[k].w;let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}if(c)return true}return false};
  const wheelPos=(i,t)=>{const a=wheel.rotation.z+i/12*6.2832;return[wheel.position.x+Math.cos(a)*27,wheel.position.y+Math.sin(a)*27,wheel.position.z]};
  return{mat,mk,hemi,wheelPos,byWheel:wheel,av,R,S,cam,U,step,size,perf,ringan,get lt(){return LT},setRoute,setDest,setTime,picks,free,inLake,cableY,strokePath,poly,PAVE,MOB,CALM,buses,get tod(){return tk},info:()=>({trees:W0.trees,...R.info.render})}
 })();

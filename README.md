@@ -88,7 +88,8 @@ Everything on the page comes from `lib/data.ts`:
 JavaScript and a vendored three.js r160, outside the Next.js bundle. The `.js`
 files and `font.css` are byte-identical to the artifact, so an update means
 copying them over again. Only `index.html` differs: exit links back to the
-portfolio, a favicon, and share tags.
+portfolio, a favicon, share tags, and a Content-Security-Policy that blocks every
+request to other sites, because the page can read the visitor's GPS position.
 
 It is a full page rather than an iframe because its GPS mode only turns on over
 HTTPS at the top level. Opening hours, prices and events live in `data.js` and

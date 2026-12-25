@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Jelajah TMII 3D</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Peta 3D interaktif Taman Mini Indonesia Indah bergaya game open world. Pengunjung berjalan dengan avatar bercaping, mencari anjungan, museum, wahana, toilet dan pintu, lalu mengikuti rute jalan kaki, angling, atau kereta gantung. Ada sewa sepeda, motor listrik, mobil golf, angling yang bisa dinaiki, trivia dan animasi bertema tiap tempat, musik yang bisa dimatikan, minimap, legenda, event, jam buka, dan harga tiket. Interactive 3D park map, wayfinding game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://dioadhita.my.id/tmii/">
@@ -32,7 +33,7 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none;display:block}
 <style>
 #stage{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
 #gl{width:100%;height:100%;display:block;touch-action:none;outline:none}
-#tags{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#tags{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .tag{position:absolute;left:0;top:0;display:none;align-items:center;gap:5px;height:26px;padding:0 9px 0 5px;background:#fff;color:var(--c);border:2px solid var(--c);border-radius:6px;font-size:14px;font-weight:700;line-height:1;white-space:nowrap;pointer-events:auto;will-change:transform;animation:mun .2s;box-shadow:0 2px 0 rgba(20,30,60,.25)}@keyframes mun{from{opacity:0}}
 @keyframes pop{from{scale:.2;opacity:0}}.tag.dst{animation:bobt 1.2s ease-in-out infinite alternate}@keyframes bobt{to{translate:0 -7px}}.tag .i{width:16px;height:16px}.tag.h{padding:0 6px;background:var(--c);color:#fff;border-color:#fff;font-size:15px}.tag.dst{background:var(--sun);color:#1b2a5e;border-color:#1b2a5e}.tag.me{background:#1b6fff;color:#fff;border-color:#fff}
 .box{background:var(--bg);border-radius:14px;box-shadow:0 2px 10px rgba(18,30,66,.22)}
@@ -44,7 +45,7 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none;display:block}
 #mm{position:absolute;right:14px;top:calc(14px + var(--top));width:150px;height:150px;border-radius:50%;border:4px solid #fff;background:#dcecf5;box-shadow:0 2px 10px rgba(18,30,66,.3);display:block;cursor:pointer}
 .kn{position:absolute;right:14px;width:56px;height:56px;display:grid;place-items:center}
 #alat{position:absolute;right:14px;bottom:calc(132px + var(--bot));display:none;gap:10px}.peta #alat{display:grid}#alat button{position:static;width:64px;height:60px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:14px;font-weight:700;line-height:1}#bl[aria-pressed=false]{background:var(--sun);color:#1b2a5e}
-#keluar{position:absolute;right:174px;top:calc(14px + var(--top));width:62px;height:56px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:14px;font-weight:700;line-height:1;text-decoration:none}@media(hover:hover){#keluar:hover{background:var(--soft)}}
+#keluar{position:absolute;right:174px;top:calc(14px + var(--top));width:62px;height:56px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:14px;font-weight:700;line-height:1;text-decoration:none}@media(hover:hover){#keluar:hover{background:var(--soft)}}@media(min-width:761px){#stage #kat{right:250px}}
 #zoom{position:absolute;right:14px;bottom:calc(14px + var(--bot));display:grid;overflow:hidden}#zoom button{width:50px;height:50px;display:grid;place-items:center}#zoom button+button{border-top:1px solid var(--line)}
 #bar{position:absolute;left:50%;bottom:calc(14px + var(--bot));transform:translateX(-50%);display:flex;padding:5px;gap:4px}
 #bar button{width:84px;height:56px;border-radius:10px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:15px;font-weight:700;line-height:1}#bar .i{width:24px;height:24px}
@@ -55,6 +56,16 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none;display:block}
 @media (pointer:coarse){#joy{display:block}#zoom{display:none}#alat{bottom:calc(92px + var(--bot))}}
 #toast{position:absolute;left:0;right:0;margin-inline:auto;width:max-content;max-width:min(420px,calc(100vw - 40px));top:calc(84px + var(--top));transform:translateY(-14px);opacity:0;transition:.25s;pointer-events:none;background:var(--navy);color:#fff;border-radius:12px;padding:10px 18px;text-align:center}
 #toast.on{opacity:1;transform:none}#toast b{display:block;font-size:19px;font-weight:800;line-height:1.15}#toast span{font-size:16px}
+/* kategori di atas peta */
+#kat{position:absolute;left:388px;right:178px;top:calc(18px + var(--top));display:none;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;z-index:2}#kat::-webkit-scrollbar{display:none}.peta #kat{display:flex}
+#kat button{display:flex;align-items:center;gap:7px;height:46px;padding:0 15px 0 11px;border-radius:23px;background:var(--bg);font-weight:700;font-size:16px;white-space:nowrap;flex:none;box-shadow:0 2px 8px rgba(18,30,66,.24)}#kat .i{color:var(--c);width:22px;height:22px}#kat button[aria-pressed=true]{background:var(--c);color:#fff}#kat button[aria-pressed=true] .i{color:#fff}
+.insp #kat,.mencari #kat{display:none}
+.kp{position:absolute;left:0;top:0;min-width:38px;height:38px;padding:0 5px;margin:-19px 0 0 -19px;border-radius:19px;background:var(--c);color:#fff;border:3px solid #fff;box-shadow:0 2px 7px rgba(18,30,66,.5);display:grid;place-items:center;font-weight:800;font-size:17px;line-height:1;pointer-events:auto;will-change:transform}.kp::after{content:"";position:absolute;inset:-7px}.kp.on{min-width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:26px;font-size:21px;outline:4px solid var(--sun);z-index:99!important}
+.nk{border-radius:18px!important}.rw[aria-current=true] .row b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--sun)}
+/* tombol masuk ke taman */
+#masuk{position:absolute;left:50%;bottom:calc(92px + var(--bot));transform:translateX(-50%);display:none;align-items:center;gap:12px;height:64px;padding:0 24px 0 18px;border-radius:32px;background:var(--sun);color:#1b2a5e;border:3px solid #fff;box-shadow:0 4px 16px rgba(18,30,66,.42);text-align:left;white-space:nowrap;z-index:2}.peta #masuk{display:flex}.insp #masuk{display:none!important}#masuk .i{width:32px;height:32px}#masuk b{display:block;font-size:20px;font-weight:800;line-height:1.1}#masuk small{display:block;font-size:15px;font-weight:500;line-height:1.15}
+#masuk.baru::before{content:"";position:absolute;inset:-3px;border-radius:35px;border:4px solid var(--sun);animation:denyut 1.7s ease-out 5;opacity:0;pointer-events:none}@keyframes denyut{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.28,1.75)}}
+#tip{position:absolute;left:50%;bottom:calc(172px + var(--bot));transform:translateX(-50%);display:none;width:max-content;max-width:min(300px,84vw);background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.3;text-align:center;z-index:2}#tip::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--navy)}.peta #tip.on{display:block;animation:mun .3s}.insp #tip,.ada-tip #alat{display:none!important}
 #pick{position:absolute;left:50%;bottom:calc(92px + var(--bot));transform:translateX(-50%);display:none;align-items:center;gap:12px;padding:10px 12px 10px 16px;font-weight:700;width:max-content;max-width:92vw;z-index:4}#pick.on{display:flex}
 </style>
 <div id="stage">
@@ -63,6 +74,7 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none;display:block}
  <header id="ttl" class="box"><h1>Jelajah TMII 3D</h1><div class="sb" role="search"><label for="cq" id="ci"></label><input id="cq" type="search" placeholder="Cari lokasi" aria-label="Cari lokasi" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="cx" aria-label="Tutup pencarian" hidden></button></div></header>
  <canvas id="mm" role="button" tabindex="0" aria-label="Buka peta besar"></canvas>
  <a id="keluar" class="box" href="../" aria-label="Keluar, kembali ke portofolio Dio Adhita"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4 2.500 12l8 8 2.100-2.100L8.200 13.500H21.500v-3H8.200l4.400-4.400Z"/></svg>Keluar</a>
+ <div id="kat" role="group" aria-label="Cari fasilitas di peta"></div>
  <div id="alat"><button id="bl" class="box" aria-pressed="true"></button><button id="zc" class="box" aria-label="Atur posisi saya"></button></div>
 </div>
 
@@ -91,6 +103,8 @@ svg.i{width:22px;height:22px;fill:currentColor;flex:none;display:block}
 .mn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.mn button{min-height:92px;border-radius:14px;background:var(--soft);display:grid;justify-items:center;align-content:center;gap:8px;font-size:16px;font-weight:700;line-height:1.1;text-align:center;padding:8px 6px}.mn .i{width:28px;height:28px}
 .sw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;font-size:17px;font-weight:700;border-bottom:1px solid var(--line)}.sw i{width:52px;height:30px;border-radius:15px;background:var(--mut);position:relative;flex:none;transition:background .15s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.sw[aria-checked=true] i{background:#178a52}.sw[aria-checked=true] i::after{transform:translateX(22px)}
 .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0 6px;background:var(--soft);border-radius:12px;padding:4px}.sg button{min-height:54px;border-radius:9px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:15px;font-weight:700;line-height:1}.sg button[aria-pressed=true]{background:var(--sun);color:#1b2a5e}
+/* ngobrol */
+.ng{background:var(--soft);border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:19px!important;line-height:1.35;margin-top:8px!important}.ng+.jd .btn{min-height:52px}
 /* detail tempat */
 .mt{font-size:16px;font-weight:700;color:var(--mut)}.lead{font-size:18px;line-height:1.4;margin-top:6px!important}.tv{background:var(--c);color:#fff;border-radius:14px;padding:14px 16px 6px;margin:6px 0 8px}.tv b{font-size:15px;opacity:.9}.tv p{font-size:18px;font-weight:700;line-height:1.3;margin:3px 0 4px}.tv div{display:flex;justify-content:space-between;align-items:center;gap:10px}.tv small{font-size:14px;opacity:.9}.tv button{min-height:44px;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:3px}
 details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:18px}summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;border:solid var(--mut);border-width:0 3px 3px 0;rotate:45deg;margin:-4px 5px 0 0;transition:rotate .15s}details[open] summary::after{rotate:225deg;margin-top:6px}details>div{padding:0 0 14px}details ul{margin:0;padding-left:20px}details li{margin:4px 0}
@@ -116,16 +130,24 @@ dl{display:grid;grid-template-columns:104px 1fr;gap:7px 10px;margin:0}dt{color:v
 @media(max-width:760px){
  #ttl{left:10px;right:106px;width:auto;top:calc(10px + var(--top))}#ttl h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}.peta #ttl,.mencari #ttl{right:10px}
  #mm{right:10px;top:calc(10px + var(--top));width:86px;height:86px;border-width:3px}.peta #mm,.mencari #mm,.insp #mm,.insp #ttl,.mencari #go{display:none!important}
- #keluar{right:22px;top:calc(106px + var(--top))}.peta #keluar{left:10px;right:auto;top:auto;bottom:calc(92px + var(--bot))}.insp #keluar,.mencari #keluar{display:none}
+ #keluar{right:22px;top:calc(106px + var(--top))}.peta #keluar{right:10px;top:calc(10px + var(--top))}.peta:not(.mencari) #ttl{right:82px}.insp #keluar,.mencari #keluar{display:none}
  #go{left:10px;right:106px;width:auto;top:calc(72px + var(--top));max-height:none}.peta #go{right:10px}#go:not(.min){right:10px;z-index:4;max-height:calc(100% - 72px - 84px)}#go.min .act{display:none}#go .act{grid-template-columns:1fr 1fr}
  #bar{left:10px;right:10px;transform:none;bottom:calc(10px + var(--bot))}#bar button{flex:1;width:auto}
  #scoot{left:auto;right:14px;bottom:calc(92px + var(--bot))}#vm{left:auto;right:10px;bottom:calc(158px + var(--bot));z-index:6}#act{bottom:calc(222px + var(--bot));flex-direction:column;align-items:center}
- #pan{left:0;right:0;width:auto;max-width:none;top:auto;bottom:0;padding-bottom:calc(80px + var(--bot));max-height:72%;border-radius:20px 20px 0 0;z-index:2}#pan.cari{top:calc(72px + var(--top));max-height:none}.insp #pan{max-height:56%}#pan.denah,.insp #pan.denah{top:calc(8px + var(--top));max-height:none}#bar{z-index:3}
- #toast{top:calc(var(--gh,0px) + 80px + var(--top))}
+ #pan{left:0;right:0;width:auto;max-width:none;top:auto;bottom:0;padding-bottom:calc(80px + var(--bot));max-height:72%;border-radius:20px 20px 0 0;z-index:2}#pan.cari{top:calc(72px + var(--top));max-height:none}.insp #pan{max-height:56%}.insp #pan.ngob{max-height:68%}.insp #toast{top:calc(12px + var(--top))}#pan.denah,.insp #pan.denah{top:calc(8px + var(--top));max-height:none}#bar{z-index:3}
+ #toast{top:calc(var(--gh,0px) + 80px + var(--top))}.peta #toast{top:calc(var(--gh,0px) + 136px + var(--top))}
+ #kat{gap:6px}#kat button{padding:0 13px 0 10px;gap:6px}
+ #kat{left:0;right:0;top:calc(var(--gh,0px) + 74px + var(--top));padding:2px 10px 8px}.ada-pan #masuk,.ada-pan #tip,.ada-pan #alat{display:none!important}#pan.kat{max-height:47%}
 }
 @media(min-width:761px){.geser{flex-wrap:wrap;margin:6px 0 8px;padding:0}.geser:not(.semua) button:nth-child(n+7):not([data-lagi]):not([aria-pressed=true]){display:none}.geser:not(.semua) [data-lagi]{display:flex}}
 @media(min-width:761px) and (max-width:1000px){#bar button{width:72px}#go{width:270px}}
 @media(min-width:761px) and (max-height:560px){#ttl h1{display:none}#pan{top:calc(76px + var(--top));max-height:calc(100% - 76px - 84px)}#mm{width:96px;height:96px}#go{top:calc(120px + var(--top));max-height:calc(100% - 120px - 20px)}}
+/* tombol masuk memakai ruang di kiri tombol Nama dan Posisi, jadi tidak pernah saling menutupi */
+@media(max-width:760px){#masuk,#tip{left:10px;right:88px;margin-inline:auto;transform:none}#masuk{width:max-content;max-width:calc(100vw - 98px)}#tip{max-width:min(300px,calc(100vw - 98px))}}
+@media(max-width:374px){#masuk{padding:0 18px 0 14px;gap:9px}#masuk b{font-size:19px}#masuk small{font-size:14px}}
+@media(max-height:480px){#masuk{left:14px;right:auto;margin:0;transform:none;height:56px;bottom:calc(14px + var(--bot))}#tip{left:14px;right:auto;margin:0;transform:none;bottom:calc(82px + var(--bot))}#tip::after{left:60px}.peta #alat{display:flex;flex-direction:row;right:76px;bottom:calc(14px + var(--bot))}}
+@media(max-height:480px) and (max-width:760px){#masuk{bottom:calc(86px + var(--bot))}#tip{bottom:calc(152px + var(--bot))}.peta #alat{right:14px;bottom:calc(84px + var(--bot))}}
+@media(max-height:350px) and (max-width:760px){.ada-rute #kat,.ada-tip #kat{display:none!important}}
 @supports not (color:light-dark(red,red)){#px{background:#eaf4f9}}
 #nj{max-width:320px;font-size:17px;line-height:1.35;background:#fff;color:#1b2a5e;border-radius:12px;padding:14px 16px;text-align:left;animation:nj 0s 4s both}#nj p+p{margin-top:8px}@keyframes nj{from{visibility:hidden;height:0;padding:0}to{visibility:visible}}
 </style>
@@ -138,6 +160,7 @@ dl{display:grid;grid-template-columns:104px 1fr;gap:7px 10px;margin:0}dt{color:v
 <div id="zoom" class="box"><button id="zi" aria-label="Perbesar"></button><button id="zo" aria-label="Perkecil"></button></div>
 <nav id="bar" class="box" aria-label="Menu utama"></nav>
 <div id="pick" class="box"><span>Ketuk titik tempat kamu berdiri</span><button class="btn" id="pc" style="width:auto">Batal</button></div>
+<div id="tip" role="note">Mau lihat dari dekat? Masuk ke taman lewat tombol kuning ini.</div><button id="masuk"></button>
 <div id="toast" role="status"></div>
 <div id="load"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ffc917"><path d="M50 2 57 40 50 46 43 40ZM50 98 57 60 50 54 43 60ZM2 50 40 43 46 50 40 57ZM98 50 60 43 54 50 60 57Z"/><path fill="#f08a12" d="M18 18 42 36 36 42ZM82 18 64 42 58 36ZM18 82 36 58 42 64ZM82 82 58 64 64 58Z"/></g><circle cx="50" cy="50" r="9" fill="#d95b2a"/></svg><b>Jelajah TMII 3D</b><span id="lt">Membangun 33 anjungan, danau, dan semua penghuninya</span><div id="nj"><p><strong>Kamu sedang melihat pratinjau, jadi petanya belum jalan.</strong></p><p>Android: simpan file ini, lalu buka dengan Chrome.</p><p>iPhone: file ini tidak bisa dijalankan dari pratinjau. Minta link petanya ke pengirimnya.</p></div><div class="m" id="lm"><i></i></div><div id="lb" hidden><button class="btn p" data-m="1">Mulai dengan musik</button><button class="btn" data-m="0">Mulai tanpa musik</button></div><a href="../">Kembali ke portofolio</a></div>
 <script>
@@ -147,6 +170,7 @@ addEventListener('error',function(e){if(self.__siap||(e.target&&e.target!==self&
 </script>
 <script src="three.min.js"></script>
 <script src="data.js"></script>
+<script src="npc.js"></script>
 <script src="models.js"></script>
 <script src="trivia.js"></script>
 <script src="nav.js"></script>

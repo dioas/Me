@@ -49,7 +49,7 @@ const PLACES=[
 
  {id:'keong',n:'Teater IMAX Keong Emas',cat:'wahana',p:[525,862],m:'keong',r:34,url:SITE+'wahana-rekreasi/keong-emas/',jam:'Setiap hari. Jam tayang bisa berubah, cek sebelum datang.',t:['Reguler Rp50.000','VIP / Balkon Rp75.000','VVIP Rp100.000'],d:'Teater layar raksasa berbentuk cangkang keong emas.',u:[['Dibuka','1984']]},
  {id:'plazakeong',n:'Plaza Keong Emas',cat:'wahana',p:[391,842],m:'plazakeong',r:14,d:'Plaza dengan kolam dan saung di seberang Teater Keong Emas, dekat Pintu 3.'},
- {id:'legenda',n:'Taman Legenda Keong Emas',cat:'wahana',p:[664,842],m:'bianglala',r:26,d:'Taman bermain dengan bianglala besar, di timur Teater Keong Emas. Jam dan tiketnya tidak tercantum di halaman tiket TMII.'},
+ {id:'legenda',n:'Taman Legenda Keong Emas',cat:'wahana',p:[664,842],nav:[664,792],m:'bianglala',r:26,d:'Taman bermain dengan bianglala besar, di timur Teater Keong Emas. Gerbangnya di sisi utara, di seberang rumah ibadah. Jam dan tiketnya tidak tercantum di halaman tiket TMII.'},
  {id:'skyworld',n:'Sky World',cat:'wahana',p:[812,334],m:'skyworld',r:20,h:'6-4 09:00-17:00',t:['Rp90.000'],d:'Skyworld Indonesia, wahana bertema antariksa dengan roket dan astronaut raksasa. Tutup hari Jumat.'},
  {id:'foodcourt',n:'Food Court',cat:'wahana',p:[880,338],m:'foodcourt',r:22,url:SITE+'fnb/',h:'1-5 08:00-18:30; 6-7L 07:00-20:00',t:['Masuk gratis, bayar makanan'],d:'Pasar Nusantara di area Sky World, pusat jajanan dalam satu atap.'},
  {id:'candibentar',n:'Panggung Candi Bentar',cat:'wahana',p:[492,487],m:'bentar',r:14,d:'Panggung pertunjukan berlatar gapura candi bentar, di sebelah barat Museum Indonesia.'},
@@ -84,7 +84,7 @@ const PLACES=[
  {id:'transport',n:'Museum Transportasi',cat:'museum',p:[1340,818],m:'transport',r:36,url:SITE+'museum/museum-transportasi/',h:'2-7 08:00-16:00',t:['Rp10.000'],d:'Museum angkutan darat, laut, dan udara. Pesawatnya kelihatan dari jalan selatan. Tutup hari Senin.'},
  {id:'komodo',n:'Museum Komodo',cat:'museum',p:[1489,806],nav:[1489,744],arah:Math.PI,m:'komodo',r:22,url:SITE+'museum-fauna-indonesia/',h:'1-7 09:00-17:00',t:['Senin–Jumat Rp50.000','Sabtu, Minggu, libur Rp60.000'],d:'Museum reptil hidup dengan gedung berbentuk komodo. Ada komodo, piton, iguana, kura-kura, dan buaya. Lahan 10.120 m², gedung 1.500 m², diresmikan 20 April 1978.',ex:['Plaza Padar: anak-anak bisa memegang piton didampingi petugas','Resto Bajo: Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00']},
  {id:'prangko',n:'Museum Perangko',cat:'museum',p:[1592,806],nav:[1592,768],arah:Math.PI,m:'prangko',r:30,url:SITE+'museum/museum-prangko/',h:'1-7 08:00-16:00',t:['Rp5.000'],d:'Museum prangko Indonesia, dengan bola dunia dan merpati pos di atasnya.'},
- {id:'hakka',n:'Museum Hakka',cat:'museum',p:[1842,868],m:'hakka',r:26,url:SITE+'museum/museum-hakka/',h:'2-7 09:00-16:00',t:['Gratis'],d:'Museum Hakka Indonesia dalam bangunan bundar mirip rumah tulou. Tutup hari Senin. Di gambar peta tertulis Monumen Hakka.'},
+ {id:'hakka',n:'Museum Hakka',cat:'museum',p:[1842,868],m:'hakka',r:26,url:SITE+'museum/museum-hakka/',h:'2-7 09:00-16:00',t:['Gratis'],d:'Museum Hakka Indonesia dalam bangunan bundar mirip rumah tulou, di bagian belakang Taman Budaya Tionghoa. Tutup hari Senin. Di gambar peta tertulis Monumen Hakka.'},
  {id:'listrik',n:'Museum Listrik',cat:'museum',p:[1875,716],m:'listrik',r:34,url:SITE+'museum/museum-listrik-dan-energi-baru/',h:'2-7 08:00-16:00',t:['Hari kerja Rp20.000','Akhir pekan Rp25.000'],d:'Museum Listrik dan Energi Baru, dengan peragaan listrik. Tutup hari Senin.'},
  {id:'migas',n:'Museum Minyak & Gas Bumi',cat:'museum',p:[1900,566],m:'migas',r:30,d:'Museum migas dengan bangunan mirip anjungan lepas pantai. Jam bukanya tidak tercantum di halaman tiket TMII.',u:[['Dibuka','1989']]},
  {id:'iptek',n:'Science Center',cat:'museum',p:[1689,566],m:'iptek',r:32,url:SITE+'museum/pusat-peragaan-iptek/',h:'1-4 08:30-16:00; 5-7 08:30-16:30',t:['Rp27.500'],d:'Indonesia Science Center (PP IPTEK), alat peraga sains yang boleh disentuh dan dicoba.'},
@@ -111,7 +111,7 @@ const PLACES=[
  {id:'piknik',n:'Taman Piknik',cat:'taman',p:[1410,604],m:'piknik',r:0,d:'Taman rindang untuk menggelar tikar, di selatan Istana Anak-Anak.'},
  {id:'gedhe',n:'Kayu Gedhe',cat:'taman',p:[1616,656],m:'gedhe',r:16,d:'Batang kayu raksasa di bawah atap merah, di dalam lingkar Science Center.'},
  {id:'persahabatan',n:'Monumen Persahabatan',cat:'taman',p:[1746,628],m:'bola',r:12,d:'Monumen bola dunia di atas tiang. Di gambar peta tertulis Persahatan.'},
- {id:'tionghoa',n:'Taman Budaya Tionghoa',cat:'taman',p:[1728,812],m:'pagoda',r:22,h:'2-7 09:00-16:00',t:['Gratis'],d:'Taman Budaya Tionghoa Indonesia dengan pagoda tinggi. Museum Cheng Ho punya jam yang sama dan juga gratis. Tutup hari Senin.'},
+ {id:'tionghoa',n:'Taman Budaya Tionghoa',cat:'taman',p:[1728,812],m:'pagoda',r:22,h:'2-7 09:00-16:00',t:['Gratis'],d:'Taman Budaya Tionghoa Indonesia dengan pagoda tinggi. Gerbangnya di utara, di jalan depan Science Center. Museum Cheng Ho punya jam yang sama dan juga gratis. Tutup hari Senin.'},
 
  {id:'masjid',n:'Masjid',cat:'ibadah',p:[638,727],m:'masjid',r:15,url:SITE+'rumah-ibadah/masjid-pangeran-diponegoro/',d:'Masjid Pangeran Diponegoro.'},
  {id:'katolik',n:'Gereja Katolik',cat:'ibadah',p:[684,727],m:'katolik',r:14,url:SITE+'rumah-ibadah/gereja-katolik-santa-catharina/',d:'Gereja Katolik Santa Catharina.'},
@@ -126,6 +126,11 @@ const PLACES=[
  {id:'pintu3',n:'Pintu 3',cat:'pintu',p:[407,965],nav:[354,965],m:'gapura3',r:0,h:'1-7 05:00-20:00',t:['Penjualan tiket terakhir 19.00'],d:'Gerbang barat daya, dekat Teater Keong Emas. Situs TMII mencantumkan jeda 09.00–10.00.'},
  {id:'pintu4',n:'Pintu 4',cat:'pintu',p:[1950,469],m:'gapura4',r:0,h:'1-5 04:30-08:00; 1-5 12:00-14:00; 1-5 16:00-19:00; 6-7L 04:30-20:00',t:['Penjualan tiket terakhir 19.00'],d:'Gerbang timur, dekat Taman Burung dan Museum Migas.'}
 ];
+// titik pintu [u,v] dan arah hadap bangunan (radian; tanpa angka = muka ke selatan)
+const HADAP={jambi:[695,394,Math.PI],riau:[783,394,Math.PI],sumut:[941,448],aceh:[1010,440],kalsel:[1148,438],kalteng:[1284,378,Math.PI],sulteng:[1408,368,Math.PI],kepri:[1322,344],papua:[1531,560,Math.PI/2],
+ jabar:[874,658],lampung:[796,585,Math.PI],diy:[1018,653,2.87],bali:[1112,670,Math.PI],jatim:[1052,694,Math.PI],sultra:[1390,677,Math.PI],adiguna:[563,600],cag:[604,609],airku:[738,583],mindo:[554,508],bayt:[205,680,Math.PI],
+ prajurit:[1163,789,2.498],timtim:[1507,668],gedhe:[1616,686],masjid:[638,743],klenteng:[508,770,Math.PI],tionghoa:[1728,752],hakka:[1811,868,-Math.PI/2]};
+for(const p of PLACES){const h=HADAP[p.id];if(h){p.nav=[h[0],h[1]];p.tapak=1;if(h[2])p.arah=h[2]}}
 const FTYPE={
  info:{n:'Pusat informasi (TIC)',i:'info'},kuliner:{n:'Pusat kuliner',i:'makan'},gantung:{n:'Kereta gantung',i:'gondola'},
  toilet:{n:'Toilet',i:'toilet'},musala:{n:'Musala',i:'musala'},ev:{n:'Sewa kendaraan listrik',i:'ev'},
@@ -134,9 +139,9 @@ const FTYPE={
  kaki:{n:'Akses pejalan kaki',i:'jalan'},klinik:{n:'Klinik kesehatan',i:'klinik'},bus:{n:'Angkutan keliling',i:'bus'}
 };
 const FAC=[['info',497,556],['kuliner',661,247],['kuliner',425,407],['kuliner',434,459],['kuliner',434,664],['kuliner',842,487],['kuliner',1207,487],['kuliner',590,619],['kuliner',520,733],['kuliner',1052,783],
- ['gantung',487,686],['gantung',1640,500],['gantung',380,308],['toilet',434,487],['toilet',434,692],['toilet',329,736],['toilet',525,907],['toilet',1040,470],['musala',434,515],['musala',434,720],['ev',536,541],
- ['parkir',478,324],['parkir',329,826],['parkir',1809,443,'Parkir Pintu 4'],['atm',1024,783],['oleh',618,619],['oleh',548,733],['kaki',224,646],['kaki',487,935,'Pintu Pejalan Kaki'],['klinik',1662,291],['sewa',622,404],['sewa',588,556],['sewa',962,858],['sewa',700,396]]
- .map(([t,u,v,n],i)=>({id:'f'+i,t,n:n||FTYPE[t].n,p:[u,v],cat:'fas'}));
+ ['gantung',487,686],['gantung',1640,500],['gantung',380,308],['toilet',434,487],['toilet',434,692],['toilet',329,736],['toilet',525,907],['toilet',1040,470],['musala',434,515],['musala',434,720],['ev',536,541,'Sewa dekat Pusat Informasi','Kendaraan listrik, sesuai ikon di peta TMII'],
+ ['parkir',478,324],['parkir',329,826],['parkir',1809,443,'Parkir Pintu 4'],['atm',1024,783],['oleh',618,619],['oleh',548,733],['kaki',224,646],['kaki',487,935,'Pintu Pejalan Kaki'],['klinik',1662,291],['sewa',622,404,'Sewa di samping Gedung Parkir','Sepeda, EV bike, skuter listrik, mobil golf'],['sewa',588,556,'Sewa di Contemporary Art Gallery','EV bike dan mobil golf'],['sewa',1784,452,'Sewa di parkiran Taman Burung','Sepeda'],['ev',710,540,'Sewa dekat Halte H1','Skuter listrik'],['sewa',806,785,'Sewa di depan Vihara','Sepeda']]
+ .map(([t,u,v,n,s],i)=>({id:'f'+i,t,s,n:n||FTYPE[t].n,p:[u,v],cat:'fas'}));
 const OLEH='Merchandise Store buka setiap hari 08.00–20.00. Anomali Coffee ada di dalamnya.';
 const LINES={
  utara:{n:'Angling Utara',c:'#e5097f',s:['H1','H3','H5','H7','H9','H11','H13','H15'],loop:1},
@@ -152,18 +157,19 @@ z2:[815,468],H3:[967,468],e1:[1005,462],e2:[1040,449],e3:[1080,462],H5:[1138,468
 H1:[662,509],t1:[812,509],t2:[842,545],t3:[844,582],t4:[856,594],t5:[908,595],y1:[920,622],
 h4w:[985,618],H4:[1057,638],r1:[1120,646],r2:[1160,652],r3:[1206,667],r4:[1290,668],H6:[1340,645],r5:[1360,638],r6:[1437,638],
 bo:[660,638],b1:[612,638],b2:[612,697],b3:[660,697],b4:[762,697],b5:[880,694],b6:[905,672],
-H16:[612,755],b7:[762,755],b8:[905,755],H14:[992,755],H12:[1351,755],q6:[1437,755],d1:[992,889],
+H16:[612,755],b7:[762,755],b8:[905,755],H14:[992,755],lg:[664,755],ja:[637,592],td:[843,563.5],lt:[1728,711.4],d0:[992,858],H12:[1351,755],q6:[1437,755],d1:[992,889],
 h8w:[1437,712],q6s:[1437,890],H8:[1537,722],l1:[1569,720],l2:[1659,722],l3:[1710,720],l4:[1752,700],l5:[1785,660],l6:[1799,610],H10:[1797,562],l7:[1768,503],l2s:[1659,850],l2t:[1659,1000],
 // jalan setapak (perkiraan, tidak digambar di peta sumber)
 n1:[1400,290],n2:[1322,288],n3:[1262,300],n4:[1547,322],n5:[1585,346],n6:[1470,330],
-f1:[560,905],f2:[700,905],f3:[840,930],f4:[1012,948],f5:[1112,948],f7:[1500,975],o1:[1850,600],o2:[1840,680],o3:[1770,880]};
+f1:[664,801],f2:[692,811],f3:[700,846],f6:[704,886],f8:[742,927],f9:[785,928],f10:[826,914],f11:[822,871],f12:[924,858],f4:[1012,948],f5:[1112,948],f7:[1500,975],o1:[1850,600],o2:[1840,680],pa:[748,592],pb:[772,574],pc:[806,569],o3:[1728,776],o4:[1762,790],o5:[1767,842],o6:[1796,868]};
 // bundaran di ujung selatan, dekat Dunia Air Tawar dan Museum Batik
 for(let i=1;i<12;i++)NODES['d'+(i+1)]=[992+19*Math.sin(i*Math.PI/6),908-19*Math.cos(i*Math.PI/6)];
 // jalur layang trem mover (putaran tertutup) dan stasiun kecilnya
 const TREM=[[671.5,672],[671.5,600],[671.5,548],[677,530],[692,523],[745,522.5],[798,523],[822,519],[838,503],[852,487],[872,480],[940,479],[1010,477],[1040,473],[1075,478],[1150,480],[1260,480],[1360,480],[1480,480],[1590,480],[1680,480],[1716,486],[1754,512],[1778,552],[1785,592],[1777,640],[1750,682],[1706,704],[1640,708],[1540,707],[1462,701],[1436,711],[1418,733],[1400,755],[1374,767],[1320,769],[1200,769],[1060,769],[920,769],[780,769],[706,769],[680,765],[665,753],[662,735],[662.5,712],[667,692]];
+const JEMBATAN=[[826,870.5],[920,858.5]]; // jembatan kayu Museum Asmat - Dunia Air Tawar
 const TSTA=[[902,491]];
-const ROADS=['w0 g1 a','w0b g1b b','v1t c1 k1 h1e a b s1 s2 v1p v1b','v2t HC k2 HA m2 q2 q2m HB v2b','p2t p2 x1 k3 j1 j1b H2','p2bt H15','c1 HC','k1 k2 k3','h1e HA j1b','s1 m2 b1 H2 bo','x1 H15 x2 H13 x3 x4 x4b x5 H11 x6 H9','x2 z2','x4 z4','z2 H3 e1 e2 e3 H5 z4 H7 z5 H9 z6 p4 p4e','j1 H1 t1 t2 t3 t4 t5 y1','t1 z2','y1 h4w H4 r1 r2 r3 r4 H6 r5 r6','z5 r5','y1 b6 b8','b1 b2 b3 b4 b5 b6','bo b3','b2 H16','b4 b7','s2 q2 H16 b7 b8 H14 H12 q6','H14 d1','d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d1','r6 h8w q6 q6s','h8w H8 l1 l2 l3 l4 l5 l6 H10 l7 z6','H9 l1','l2 l2s l2t'];
-const PATHS=['x5 n1 n2 n3','H11 n4 n5','n1 n6 n4','q2m f1 f2 f3','d7 f4 f5','q6s f7 l2t','H10 o1 o2 l5','l2s o3'];
+const ROADS=['w0 g1 a','w0b g1b b','v1t c1 k1 h1e a b s1 s2 v1p v1b','v2t HC k2 HA m2 q2 q2m HB v2b','p2t p2 x1 k3 j1 j1b ja H2','p2bt H15','c1 HC','k1 k2 k3','h1e HA j1b','s1 m2 b1 H2 bo','x1 H15 x2 H13 x3 x4 x4b x5 H11 x6 H9','x2 z2','x4 z4','z2 H3 e1 e2 e3 H5 z4 H7 z5 H9 z6 p4 p4e','j1 H1 t1 t2 td t3 t4 t5 y1','t1 z2','y1 h4w H4 r1 r2 r3 r4 H6 r5 r6','z5 r5','y1 b6 b8','b1 b2 b3 b4 b5 b6','bo b3','b2 H16','b4 b7','s2 q2 H16 lg b7 b8 H14 H12 q6','H14 d0 d1','d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d1','r6 h8w q6 q6s','h8w H8 l1 l2 l3 lt l4 l5 l6 H10 l7 z6','H9 l1','l2 l2s l2t'];
+const PATHS=['x5 n1 n2 n3','H11 n4 n5','n1 n6 n4','lg f1 f2 f3 f6 f8 f9 f10 f11 f12 d0','d7 f4 f5','q6s f7 l2t','H10 o1 o2 l5','lt o3 o4 o5 o6','ja pa pb pc td'];
 // bentuk danau dan pulau, disalin titiknya dari gambar
 const C1=(x,y)=>[122.36+x*.53667,90.16+y*.53667],C2=(x,y)=>[966+x*.58546,90.16+y*.58546],LK=(x,y)=>[(2850+x)/3.1056,(1450+y)/3.1056];
 const LAKES={
@@ -205,5 +211,5 @@ const EVENTS=[
 const FNB=[['Pasar Nusantara','Sky World','foodcourt','Senin–Jumat 08.00–18.30, akhir pekan 07.00–20.00'],['Resto Bantimurung','Taman Burung','burung','Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00'],['Plaza Naung Teduh','Taman Burung','burung','Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00'],['Resto Bakau','Dunia Air Tawar','dat','Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00'],['Resto Bajo','Museum Komodo','komodo','Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00'],['Tentang Kopi','Community Center','community','Setiap hari 07.00–19.00'],['Anomali Coffee','Merchandise Store','f25','Setiap hari 08.00–20.00'],['Nusantarium','Stasiun tram mover','tram','Setiap hari 08.00–18.00'],['Kopi dibawahtangga','Stasiun A','sta','Setiap hari 07.00–20.00'],['Kuliner Danau Arsipel','Danau Arsipel','arsipel','Setiap hari 08.00–20.00'],['Kuliner Panggung Budaya','Panggung Budaya','panggung','Setiap hari 08.00–20.00'],['Kobain Coffee','Plaza Selatan','parkirselatan','Setiap hari 08.00–20.00'],['Kuliner Plaza Utara','Plaza Utara','parkirutara','Setiap hari 08.00–20.00'],['Kuliner Boulevard','Plaza Lokomotif','loko','Setiap hari 08.00–20.00'],['Food Truck','Mini Borobudur','borobudur','Setiap hari 08.00–20.00']];
 
 // ruang yang dikosongkan dari pohon untuk animasi: [u,v,jari x,jari z,id kolam]
-const SIAP=[[790,479,9,9,'sumsel'],[1289,326,9,9,'kepri'],[1173,453,7.5,7.5,'kaltim'],[1444,250,12,12,'gorontalo'],[1036,934,13,13],[553,712,14,12],[738,571,18,10],[754,359,14,8],[1103,340,9,9],[709,854,16,16],
- [1340,818,60,43],[1368,866,62,10],[1489,806,35,62],[1592,806,42,42],[1842,868,37,37],[1728,812,35,35],[1418,521,47,34],[1500,940,36,29],[525,862,50,35],[1163,826,43,43],[735,332,33,33],[1063,332,38,30],[1662,596,6,6],[1829,698,7,7],[1919,692,7,7],[1858,578,26,20],[1406,600,17,14],[1616,687,13,10],[1746,628,23,23],[508,790,30,24],[1507,646,22,22],[1127,332,16,16],[785,892,30,26],[1112,914,24,24],[318,662,18,18],[1728,448,48,10],[653,735,10,8],[391,842,18,27],[1332,562,24,34],[614,480,20,14],[1420,520,50,38],[804,582,16,16],[586,722,12,12],[934,906,30,30],[1060,900,26,28],[1765,934,46,34]];
+const SIAP=[[790,479,9,9,'sumsel'],[1289,326,9,9,'kepri'],[1173,453,7.5,7.5,'kaltim'],[1444,250,12,12,'gorontalo'],[1036,934,13,13],[553,712,14,12],[738,571,18,10],[754,359,14,8],[1103,340,9,9],[724,848,16,16],[664,789,36,13],[604,820,20,36],
+ [1340,818,60,43],[1368,866,62,10],[1489,806,35,62],[1592,806,42,42],[1842,868,37,37],[1728,812,35,35],[1418,521,47,34],[1500,940,36,29],[525,862,50,35],[1163,826,43,43],[735,332,33,33],[1063,332,38,30],[1662,596,6,6],[1829,698,7,7],[1919,692,7,7],[1858,578,26,20],[1406,600,17,14],[1616,687,13,10],[1746,628,23,23],[508,790,30,24],[1507,646,22,22],[1127,332,16,16],[785,892,30,26],[1112,914,24,24],[318,662,18,18],[1728,448,48,10],[653,735,10,8],[391,842,18,27],[1332,562,24,34],[614,480,20,14],[1420,520,50,38],[804,582,16,16],[586,722,12,12],[934,906,30,30],[796,782,14,9],[1774,449,13,9],[1060,900,26,28],[1765,934,46,34],[1728,748,30,10],[1692,776,15,14],[742,604,17,10],[1804,882,15,13]];

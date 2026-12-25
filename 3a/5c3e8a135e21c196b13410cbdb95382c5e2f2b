@@ -1,0 +1,19 @@
+app/opengraph-image.alt.txt
+  s_140a8115b9f95b::t_bd1ebaaa30a16e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "3a5c3e8a135e21c196b13410cbdb95382c5e2f2b",
+  "prompts": {},
+  "sessions": {
+    "s_140a8115b9f95b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12cd5d8d-a9ce-4233-8641-b9b22015c3c2",
+        "model": "unknown"
+      },
+      "human_author": "dioas <dio.adhita@gmail.com>"
+    }
+  }
+}

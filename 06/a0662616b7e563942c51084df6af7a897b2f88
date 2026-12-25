@@ -1,0 +1,19 @@
+public/tmii/npc.js
+  s_140a8115b9f95b::t_f815002ad08f79 1-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "06a0662616b7e563942c51084df6af7a897b2f88",
+  "prompts": {},
+  "sessions": {
+    "s_140a8115b9f95b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12cd5d8d-a9ce-4233-8641-b9b22015c3c2",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "dioas <dio.adhita@gmail.com>"
+    }
+  }
+}

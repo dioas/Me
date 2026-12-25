@@ -57,7 +57,10 @@ const NAV=(()=>{
    else if(l.type==='cable')o.push({i:'gondola',c:'#d99a00',t:'Naik kereta gantung di '+l.from.n.replace('Stasiun Kereta Gantung','Stasiun'),s:(l.via?'Ganti di Stasiun B, t':'T')+'urun di '+l.to.n.replace('Stasiun Kereta Gantung','Stasiun'),at:off,p:l.pts[0]});
    else{const p=l.pts,cu=[0];for(let i=1;i<p.length;i++)cu.push(cu[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
     const K=dp(p,0,p.length-1,13),sg=[[K[0],0]];for(let k=1;k<K.length-1;k++){const a=p[K[k-1]],b=p[K[k]],c=p[K[k+1]],g=Math.atan2((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]),(b[0]-a[0])*(c[0]-b[0])+(b[1]-a[1])*(c[1]-b[1]));if(Math.abs(g)>.55)sg.push([K[k],g])}
-    sg.forEach(([i,g],k)=>{const e=k<sg.length-1?sg[k+1][0]:p.length-1,A=p[i],E=p[e],L=cu[e]-cu[i],D=p[Math.min(i+1,p.length-1)],dir=arah(E[0]-A[0],E[1]-A[1]),near=mark(A[0],A[1],[R.C.id,R.A.id]),nx=mark(E[0],E[1],[R.A.id,near&&near.id],70);
+    // belokan beruntun di bundaran selatan digabung jadi satu petunjuk
+    const bd=i=>Math.abs(Math.hypot(p[i][0]-X(992),p[i][1]-Zz(908))-19)<1.6;for(let k=1;k<sg.length;k++){if(!bd(sg[k][0]))continue;sg[k][2]=1;while(k+1<sg.length&&bd(sg[k+1][0]))sg.splice(k+1,1)}
+    sg.forEach(([i,g,ring],k)=>{const e=k<sg.length-1?sg[k+1][0]:p.length-1,A=p[i],E=p[e],L=cu[e]-cu[i],D=p[Math.min(i+1,p.length-1)],dir=arah(E[0]-A[0],E[1]-A[1]),near=mark(A[0],A[1],[R.C.id,R.A.id]),nx=mark(E[0],E[1],[R.A.id,near&&near.id],70);
+     if(ring){let j=i;while(j<p.length-2&&bd(j+1))j++;o.push({i:'lurus',t:'Di bundaran, ambil arah '+arah(p[j+1][0]-p[j][0],p[j+1][1]-p[j][1]),s:rd(L),at:off+cu[i],p:A});return}
      const turn=k?(g>0?'kanan':'kiri'):null;
      o.push({i:turn||'lurus',t:turn?'Belok '+turn+(near?' di dekat '+near.n:''):'Ke arah '+dir,s:rd(L)+(nx&&k<sg.length-1&&nx.id!==R.C.id?' sampai dekat '+nx.n:turn?' ke arah '+dir:''),at:off+cu[i],p:A})})}
    off+=len(l.pts);const nl=R.legs[li+1];if(nl){const a=l.pts[l.pts.length-1],b=nl.pts[0];off+=Math.hypot(a[0]-b[0],a[1]-b[1])}});

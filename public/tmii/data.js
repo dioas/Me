@@ -27,16 +27,16 @@ const PLACES=[
  aj('maluku','Maluku',1342,430,'baileo','maluku','Baileo, balai pertemuan adat','Tari Cakalele','Ambon'),
  aj('sulteng','Sulawesi Tengah',1408,389,'sulteng','sulawesi-tengah','Souraja dan Tambi','Tari Pamonte','Palu'),
  aj('sulut','Sulawesi Utara',1424,436,'sulut','sulawesi-utara','Walewangko, rumah Minahasa','Tari Maengket','Manado'),
- aj('papua','Papua',1188,332,'papua','papua','Honai','Tari Yospan','Jayapura'),
+ aj('papua','Papua',1507,560,'papua','papua','Kariwari dan honai','Tari Yospan','Jayapura'),
  aj('sulbar','Sulawesi Barat',1262,276,'boyang','sulawesi-barat','Boyang, rumah Mandar','Tari Patuddu','Mamuju'),
  aj('gorontalo','Gorontalo',1404,250,'gorontalo','gorontalo','Dulohupa','Tari Saronde','Gorontalo'),
  aj('kepri','Kepulauan Riau',1322,318,'kepri','kepulauan-riau','Belah Bubung','Teater Makyong','Tanjungpinang'),
  aj('malut','Maluku Utara',1455,308,'sasadu','maluku-utara','Sasadu, balai adat Halmahera','Tari Soya-Soya','Sofifi'),
  aj('banten','Banten',1537,298,'banten','banten','Sulah Nyanda, rumah Baduy','Rampak Bedug','Serang'),
  aj('babel','Bangka Belitung',1609,326,'babel','bangka-belitung','Rumah panggung Melayu dan Rumah Rakit','Tari Campak','Pangkalpinang'),
- aj('dki','DKI Jakarta',769,598,'kebaya','dki-jakarta','Rumah Kebaya, Betawi','Ondel-ondel, Tari Topeng','Jakarta'),
+ aj('dki','DKI Jakarta',770,655,'kebaya','dki-jakarta','Rumah Kebaya, Betawi','Ondel-ondel, Tari Topeng','Jakarta'),
  aj('jabar','Jawa Barat',874,634,'pendopo','jawa-barat','Arsitektur Sunda dan Cirebon','Tari Jaipong','Bandung'),
- aj('lampung','Lampung',804,658,'sesat','lampung','Nuwo Sesat','Tari Melinting','Bandar Lampung'),
+ aj('lampung','Lampung',796,601,'sesat','lampung','Nuwo Sesat','Tari Melinting','Bandar Lampung'),
  aj('diy','DI Yogyakarta',1012,676,'jogja','diy','Bangsal Kencono, joglo keraton','Tari Serimpi','Yogyakarta'),
  aj('jateng','Jawa Tengah',949,722,'joglo','jawa-tengah','Joglo','Tari Gambyong','Semarang'),
  aj('jatim','Jawa Timur',1052,718,'candi','jawa-timur','Joglo Situbondo','Reog Ponorogo','Surabaya'),
@@ -45,7 +45,7 @@ const PLACES=[
  aj('ntt','Nusa Tenggara Timur',1242,718,'sumba','nusa-tenggara-timur','Musalaki','Tari Caci','Kupang'),
  aj('sulsel','Sulawesi Selatan',1320,708,'tongkonan','sulawesi-selatan','Tongkonan, rumah Toraja','Tari Pakarena','Makassar'),
  aj('sultra','Sulawesi Tenggara',1390,698,'malige','sulawesi-tenggara','Istana Malige, Buton','Tari Lulo','Kendari'),
- aj('papbar','Papua Barat',1507,560,'arfak','papua-barat','Mod Aki Aksa, rumah kaki seribu','Tari Tumbu Tanah','Manokwari'),
+ aj('papbar','Papua Barat',1188,332,'arfak','papua-barat','Mod Aki Aksa, rumah kaki seribu','Tari Tumbu Tanah','Manokwari'),
 
  {id:'keong',n:'Teater IMAX Keong Emas',cat:'wahana',p:[525,862],m:'keong',r:34,url:SITE+'wahana-rekreasi/keong-emas/',jam:'Setiap hari. Jam tayang bisa berubah, cek sebelum datang.',t:['Reguler Rp50.000','VIP / Balkon Rp75.000','VVIP Rp100.000'],d:'Teater layar raksasa berbentuk cangkang keong emas.',u:[['Dibuka','1984']]},
  {id:'plazakeong',n:'Plaza Keong Emas',cat:'wahana',p:[391,842],m:'plazakeong',r:14,d:'Plaza dengan kolam dan saung di seberang Teater Keong Emas, dekat Pintu 3.'},
@@ -59,14 +59,14 @@ const PLACES=[
  {id:'adiguna',n:'Sasono Adiguna',cat:'wahana',p:[563,581],m:'langen',r:12,url:SITE+'venue/',d:'Gedung pertemuan di belakang Sasono Langen Budoyo. Tersedia sebagai venue sewa.'},
  {id:'cag',n:'Contemporary Art Gallery',cat:'wahana',p:[604,590],m:'galeri',r:16,h:'1-7 08:00-17:00',t:['Rp25.000'],d:'Galeri seni kontemporer: pameran, melukis kanvas mini, tote bag, dan kelas pop-up 3D.'},
  {id:'kriya',n:'Sasana Kriya',cat:'wahana',p:[553,680],m:'kriya',r:24,url:SITE+'venue/',d:'Gedung acara dengan rusuk atap melengkung, di sebelah Stasiun Kereta Gantung A. Tersedia sebagai venue sewa.'},
- {id:'tram',n:'Trem Station',cat:'wahana',p:[684,566],m:'tram',r:11,h:'1-7 08:00-18:00',t:['Jam di atas untuk resto Nusantarium'],d:'Stasiun tram mover. Di sini ada resto Nusantarium.'},
+ {id:'tram',n:'Trem Station',cat:'wahana',p:[684,566],m:'tram',r:11,h:'1-7 08:00-18:00',t:['Jam di atas untuk resto Nusantarium'],d:'Stasiun trem mover, dengan resto Nusantarium. Jalur layangnya mengelilingi kawasan. Trem di peta ini hanya animasi, jadi tanyakan ke petugas apakah sedang melayani penumpang.'},
  {id:'airku',n:'Teater Tanah Airku',cat:'wahana',p:[738,545],m:'airku',r:20,d:'Gedung teater dengan atap segitiga menjulang, dekat Halte H1.'},
  {id:'community',n:'Community Center',cat:'wahana',p:[1262,503],m:'community',r:12,h:'1-7 07:00-19:00',t:['Jam di atas untuk kafe Tentang Kopi'],d:'Bangunan putih di atas tiang di tepi timur danau. Ada kafe Tentang Kopi.'},
  {id:'panggung',n:'Panggung Budaya',cat:'wahana',p:[1300,562],m:'panggung',r:26,h:'1-7 08:00-20:00',t:['Jam di atas untuk area kuliner'],d:'Panggung terbuka di tepi timur danau dengan area kuliner di sekitarnya.'},
  {id:'istana',n:'Istana Anak-Anak',cat:'wahana',p:[1418,521],m:'istana',r:32,jam:'Sedang tutup menurut situs TMII.',tutup:1,t:['Area luar gratis untuk foto dan piknik'],d:'Istana Anak Anak Indonesia, kastel merah muda di selatan Halte H7. Bagian dalam ditutup.'},
  {id:'promenade',n:'Plaza Promenade',cat:'wahana',p:[1138,615],m:'promenade',r:4,d:'Plaza hijau di tepi selatan danau, dekat Halte H4. Tempat enak untuk melihat air mancur.'},
- {id:'caping',n:'Caping Capung',cat:'wahana',p:[1222,630],m:'caping',r:20,d:'Bangunan bundar beratap merah berbentuk caping, di sisi selatan danau.'},
- {id:'dat',n:'Dunia Air Tawar',cat:'wahana',p:[916,908],m:'arwana',r:20,url:SITE+'dunia-air-tawar-dan-serangga/',h:'1-7 09:00-17:00',t:['Senin–Jumat Rp60.000','Sabtu, Minggu, libur Rp70.000'],d:'Sekitar 6.000 satwa dari 126 spesies, termasuk arwana, ikan gergaji, dan buntal. Menurut situs TMII, taman biota air tawar terbesar di Asia.',ex:['Resto Bakau: Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00']},
+ {id:'caping',n:'Caping Gunung',cat:'wahana',p:[1222,630],m:'caping',r:20,d:'Gedung acara bundar beratap merah berbentuk caping, di sisi selatan danau.'},
+ {id:'dat',n:'Dunia Air Tawar',cat:'wahana',p:[934,906],nav:[958,906],arah:Math.PI/2,m:'arwana',r:20,url:SITE+'dunia-air-tawar-dan-serangga/',h:'1-7 09:00-17:00',t:['Senin–Jumat Rp60.000','Sabtu, Minggu, libur Rp70.000'],d:'Sekitar 6.000 satwa dari 126 spesies, termasuk arwana, ikan gergaji, dan buntal. Menurut situs TMII, taman biota air tawar terbesar di Asia.',ex:['Resto Bakau: Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00']},
  {id:'hotel',n:'Hotel Desa Wisata',cat:'wahana',p:[1500,940],m:'hotel',r:24,d:'Penginapan di dalam kawasan, di sisi selatan dekat kolam.'},
  {id:'sta',n:'Stasiun Kereta Gantung A',cat:'wahana',p:[487,702],m:'stasiun',o:{L:'A'},r:15,url:SITE+'wahana-rekreasi/kereta-gantung/',h:'1-5 09:00-16:30; 6-7L 09:00-17:30',t:['Senin–Jumat Rp50.000 per orang','Sabtu, Minggu, libur Rp60.000 per orang'],d:'Stasiun dekat Teater Keong Emas. Kereta gantung TMII punya tiga stasiun dan 81 kabin.',ex:['Kopi dibawahtangga: setiap hari 07.00–20.00']},
  {id:'stb',n:'Stasiun Kereta Gantung B',cat:'wahana',p:[1612,512],m:'stasiun',o:{L:'B'},r:15,url:SITE+'wahana-rekreasi/kereta-gantung/',h:'1-5 09:00-16:30; 6-7L 09:00-17:30',t:['Senin–Jumat Rp50.000 per orang','Sabtu, Minggu, libur Rp60.000 per orang'],d:'Stasiun paling timur, dekat Taman Burung dan Science Center. Kereta gantung TMII punya tiga stasiun dan 81 kabin.'},
@@ -77,13 +77,13 @@ const PLACES=[
  {id:'penerangan',n:'Museum Penerangan',cat:'museum',p:[735,332],m:'bintang',r:20,url:SITE+'museum/museum-penerangan/',h:'1-7 09:00-15:00',t:['Gratis'],d:'Museum komunikasi dan media dalam gedung berbentuk bintang. Di gambar peta tertulis Monumen Penerangan.'},
  {id:'damkar',n:'Museum Pemadam Kebakaran',cat:'museum',p:[1063,332],m:'damkar',r:18,h:'3-6 09:00-15:00',red:1,t:['Gratis'],d:'Museum pemadam kebakaran. Tutup saat tanggal merah dan cuti bersama.'},
  {id:'asmat',n:'Museum Asmat',cat:'museum',p:[785,892],m:'asmat',r:24,d:'Tiga bangunan beratap kerucut khas Papua untuk seni ukir Asmat. Jam bukanya tidak tercantum di halaman tiket TMII.'},
- {id:'pusaka',n:'Museum Pusaka',cat:'museum',p:[1048,838],m:'pusaka',r:18,url:SITE+'museum/museum-pusaka/',h:'1-7 08:00-17:00',t:['Gratis'],d:'Museum keris dan senjata tradisional, dengan keris raksasa di puncak atapnya.'},
- {id:'batik',n:'Museum Batik',cat:'museum',p:[1040,930],m:'batik',r:20,h:'2-7 09:00-15:00',red:1,t:['Gratis'],d:'Museum batik di sisi selatan kawasan. Tutup hari Senin, tanggal merah, dan cuti bersama.'},
+ {id:'pusaka',n:'Museum Pusaka',cat:'museum',p:[1048,838],nav:[1026,838],arah:-Math.PI/2,m:'pusaka',r:18,url:SITE+'museum/museum-pusaka/',h:'1-7 08:00-17:00',t:['Gratis'],d:'Museum keris dan senjata tradisional, dengan keris raksasa di puncak atapnya.'},
+ {id:'batik',n:'Museum Batik',cat:'museum',p:[1060,900],nav:[1040,900],arah:-Math.PI/2,m:'batik',r:20,h:'2-7 09:00-15:00',red:1,t:['Gratis'],d:'Museum batik di sisi selatan kawasan. Tutup hari Senin, tanggal merah, dan cuti bersama.'},
  {id:'prajurit',n:'Museum Keprajuritan',cat:'museum',p:[1163,826],m:'benteng',r:34,url:SITE+'museum/museum-keprajuritan-indonesia/',h:'1-7 09:00-16:00',t:['Rp5.000'],d:'Museum perjuangan prajurit Nusantara dalam bangunan berbentuk benteng.',u:[['Dibuka','1987']]},
- {id:'serangga',n:'Museum Serangga',cat:'museum',p:[1143,926],m:'kumbang',r:16,url:SITE+'museum/museum-serangga-dan-taman-kupu/',h:'1-7 09:00-17:00',t:['Senin–Jumat Rp25.000','Sabtu, Minggu, libur Rp30.000'],d:'Dunia Serangga dan Taman Kupu, bagian dari Jagat Satwa Nusantara.'},
+ {id:'serangga',n:'Museum Serangga',cat:'museum',p:[1112,914],m:'kumbang',r:16,url:SITE+'museum/museum-serangga-dan-taman-kupu/',h:'1-7 09:00-17:00',t:['Senin–Jumat Rp25.000','Sabtu, Minggu, libur Rp30.000'],d:'Dunia Serangga dan Taman Kupu, bagian dari Jagat Satwa Nusantara.'},
  {id:'transport',n:'Museum Transportasi',cat:'museum',p:[1340,818],m:'transport',r:36,url:SITE+'museum/museum-transportasi/',h:'2-7 08:00-16:00',t:['Rp10.000'],d:'Museum angkutan darat, laut, dan udara. Pesawatnya kelihatan dari jalan selatan. Tutup hari Senin.'},
- {id:'komodo',n:'Museum Komodo',cat:'museum',p:[1489,806],m:'komodo',r:22,url:SITE+'museum-fauna-indonesia/',h:'1-7 09:00-17:00',t:['Senin–Jumat Rp50.000','Sabtu, Minggu, libur Rp60.000'],d:'Museum reptil hidup dengan gedung berbentuk komodo. Ada komodo, piton, iguana, kura-kura, dan buaya. Lahan 10.120 m², gedung 1.500 m², diresmikan 20 April 1978.',ex:['Plaza Padar: anak-anak bisa memegang piton didampingi petugas','Resto Bajo: Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00']},
- {id:'prangko',n:'Museum Perangko',cat:'museum',p:[1592,806],m:'prangko',r:30,url:SITE+'museum/museum-prangko/',h:'1-7 08:00-16:00',t:['Rp5.000'],d:'Museum prangko Indonesia, dengan bola dunia dan merpati pos di atasnya.'},
+ {id:'komodo',n:'Museum Komodo',cat:'museum',p:[1489,806],nav:[1489,744],arah:Math.PI,m:'komodo',r:22,url:SITE+'museum-fauna-indonesia/',h:'1-7 09:00-17:00',t:['Senin–Jumat Rp50.000','Sabtu, Minggu, libur Rp60.000'],d:'Museum reptil hidup dengan gedung berbentuk komodo. Ada komodo, piton, iguana, kura-kura, dan buaya. Lahan 10.120 m², gedung 1.500 m², diresmikan 20 April 1978.',ex:['Plaza Padar: anak-anak bisa memegang piton didampingi petugas','Resto Bajo: Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00']},
+ {id:'prangko',n:'Museum Perangko',cat:'museum',p:[1592,806],nav:[1592,768],arah:Math.PI,m:'prangko',r:30,url:SITE+'museum/museum-prangko/',h:'1-7 08:00-16:00',t:['Rp5.000'],d:'Museum prangko Indonesia, dengan bola dunia dan merpati pos di atasnya.'},
  {id:'hakka',n:'Museum Hakka',cat:'museum',p:[1842,868],m:'hakka',r:26,url:SITE+'museum/museum-hakka/',h:'2-7 09:00-16:00',t:['Gratis'],d:'Museum Hakka Indonesia dalam bangunan bundar mirip rumah tulou. Tutup hari Senin. Di gambar peta tertulis Monumen Hakka.'},
  {id:'listrik',n:'Museum Listrik',cat:'museum',p:[1875,716],m:'listrik',r:34,url:SITE+'museum/museum-listrik-dan-energi-baru/',h:'2-7 08:00-16:00',t:['Hari kerja Rp20.000','Akhir pekan Rp25.000'],d:'Museum Listrik dan Energi Baru, dengan peragaan listrik. Tutup hari Senin.'},
  {id:'migas',n:'Museum Minyak & Gas Bumi',cat:'museum',p:[1900,566],m:'migas',r:30,d:'Museum migas dengan bangunan mirip anjungan lepas pantai. Jam bukanya tidak tercantum di halaman tiket TMII.',u:[['Dibuka','1989']]},
@@ -135,8 +135,8 @@ const FTYPE={
 };
 const FAC=[['info',497,556],['kuliner',661,247],['kuliner',425,407],['kuliner',434,459],['kuliner',434,664],['kuliner',842,487],['kuliner',1207,487],['kuliner',590,619],['kuliner',520,733],['kuliner',1052,783],
  ['gantung',487,686],['gantung',1640,500],['gantung',380,308],['toilet',434,487],['toilet',434,692],['toilet',329,736],['toilet',525,907],['toilet',1040,470],['musala',434,515],['musala',434,720],['ev',536,541],
- ['parkir',478,324],['parkir',329,826],['parkir',1809,443],['atm',1024,783],['oleh',618,619],['oleh',548,733],['kaki',224,646],['kaki',487,935],['klinik',1662,291],['sewa',622,404],['sewa',588,556],['sewa',972,884],['sewa',700,396]]
- .map(([t,u,v],i)=>({id:'f'+i,t,n:FTYPE[t].n,p:[u,v],cat:'fas'}));
+ ['parkir',478,324],['parkir',329,826],['parkir',1809,443,'Parkir Pintu 4'],['atm',1024,783],['oleh',618,619],['oleh',548,733],['kaki',224,646],['kaki',487,935,'Pintu Pejalan Kaki'],['klinik',1662,291],['sewa',622,404],['sewa',588,556],['sewa',962,858],['sewa',700,396]]
+ .map(([t,u,v,n],i)=>({id:'f'+i,t,n:n||FTYPE[t].n,p:[u,v],cat:'fas'}));
 const OLEH='Merchandise Store buka setiap hari 08.00–20.00. Anomali Coffee ada di dalamnya.';
 const LINES={
  utara:{n:'Angling Utara',c:'#e5097f',s:['H1','H3','H5','H7','H9','H11','H13','H15'],loop:1},
@@ -152,13 +152,18 @@ z2:[815,468],H3:[967,468],e1:[1005,462],e2:[1040,449],e3:[1080,462],H5:[1138,468
 H1:[662,509],t1:[812,509],t2:[842,545],t3:[844,582],t4:[856,594],t5:[908,595],y1:[920,622],
 h4w:[985,618],H4:[1057,638],r1:[1120,646],r2:[1160,652],r3:[1206,667],r4:[1290,668],H6:[1340,645],r5:[1360,638],r6:[1437,638],
 bo:[660,638],b1:[612,638],b2:[612,697],b3:[660,697],b4:[762,697],b5:[880,694],b6:[905,672],
-H16:[612,755],b7:[762,755],b8:[905,755],H14:[992,755],H12:[1351,755],q6:[1437,755],d1:[992,830],d2:[955,865],
+H16:[612,755],b7:[762,755],b8:[905,755],H14:[992,755],H12:[1351,755],q6:[1437,755],d1:[992,889],
 h8w:[1437,712],q6s:[1437,890],H8:[1537,722],l1:[1569,720],l2:[1659,722],l3:[1710,720],l4:[1752,700],l5:[1785,660],l6:[1799,610],H10:[1797,562],l7:[1768,503],l2s:[1659,850],l2t:[1659,1000],
 // jalan setapak (perkiraan, tidak digambar di peta sumber)
 n1:[1400,290],n2:[1322,288],n3:[1262,300],n4:[1547,322],n5:[1585,346],n6:[1470,330],
-f1:[560,905],f2:[700,905],f3:[840,930],f4:[1000,890],f5:[1095,880],f6:[1100,960],f7:[1500,975],o1:[1850,600],o2:[1840,680],o3:[1770,880]};
-const ROADS=['w0 g1 a','w0b g1b b','v1t c1 k1 h1e a b s1 s2 v1p v1b','v2t HC k2 HA m2 q2 q2m HB v2b','p2t p2 x1 k3 j1 j1b H2','p2bt H15','c1 HC','k1 k2 k3','h1e HA j1b','s1 m2 b1 H2 bo','x1 H15 x2 H13 x3 x4 x4b x5 H11 x6 H9','x2 z2','x4 z4','z2 H3 e1 e2 e3 H5 z4 H7 z5 H9 z6 p4 p4e','j1 H1 t1 t2 t3 t4 t5 y1','t1 z2','y1 h4w H4 r1 r2 r3 r4 H6 r5 r6','z5 r5','y1 b6 b8','b1 b2 b3 b4 b5 b6','bo b3','b2 H16','b4 b7','s2 q2 H16 b7 b8 H14 H12 q6','H14 d1 d2','r6 h8w q6 q6s','h8w H8 l1 l2 l3 l4 l5 l6 H10 l7 z6','H9 l1','l2 l2s l2t'];
-const PATHS=['x5 n1 n2 n3','H11 n4 n5','n1 n6 n4','q2m f1 f2 f3','d2 f4 f5 f6','q6s f7 l2t','H10 o1 o2 l5','l2s o3'];
+f1:[560,905],f2:[700,905],f3:[840,930],f4:[1012,948],f5:[1112,948],f7:[1500,975],o1:[1850,600],o2:[1840,680],o3:[1770,880]};
+// bundaran di ujung selatan, dekat Dunia Air Tawar dan Museum Batik
+for(let i=1;i<12;i++)NODES['d'+(i+1)]=[992+19*Math.sin(i*Math.PI/6),908-19*Math.cos(i*Math.PI/6)];
+// jalur layang trem mover (putaran tertutup) dan stasiun kecilnya
+const TREM=[[671.5,672],[671.5,600],[671.5,548],[677,530],[692,523],[745,522.5],[798,523],[822,519],[838,503],[852,487],[872,480],[940,479],[1010,477],[1040,473],[1075,478],[1150,480],[1260,480],[1360,480],[1480,480],[1590,480],[1680,480],[1716,486],[1754,512],[1778,552],[1785,592],[1777,640],[1750,682],[1706,704],[1640,708],[1540,707],[1462,701],[1436,711],[1418,733],[1400,755],[1374,767],[1320,769],[1200,769],[1060,769],[920,769],[780,769],[706,769],[680,765],[665,753],[662,735],[662.5,712],[667,692]];
+const TSTA=[[902,491]];
+const ROADS=['w0 g1 a','w0b g1b b','v1t c1 k1 h1e a b s1 s2 v1p v1b','v2t HC k2 HA m2 q2 q2m HB v2b','p2t p2 x1 k3 j1 j1b H2','p2bt H15','c1 HC','k1 k2 k3','h1e HA j1b','s1 m2 b1 H2 bo','x1 H15 x2 H13 x3 x4 x4b x5 H11 x6 H9','x2 z2','x4 z4','z2 H3 e1 e2 e3 H5 z4 H7 z5 H9 z6 p4 p4e','j1 H1 t1 t2 t3 t4 t5 y1','t1 z2','y1 h4w H4 r1 r2 r3 r4 H6 r5 r6','z5 r5','y1 b6 b8','b1 b2 b3 b4 b5 b6','bo b3','b2 H16','b4 b7','s2 q2 H16 b7 b8 H14 H12 q6','H14 d1','d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d1','r6 h8w q6 q6s','h8w H8 l1 l2 l3 l4 l5 l6 H10 l7 z6','H9 l1','l2 l2s l2t'];
+const PATHS=['x5 n1 n2 n3','H11 n4 n5','n1 n6 n4','q2m f1 f2 f3','d7 f4 f5','q6s f7 l2t','H10 o1 o2 l5','l2s o3'];
 // bentuk danau dan pulau, disalin titiknya dari gambar
 const C1=(x,y)=>[122.36+x*.53667,90.16+y*.53667],C2=(x,y)=>[966+x*.58546,90.16+y*.58546],LK=(x,y)=>[(2850+x)/3.1056,(1450+y)/3.1056];
 const LAKES={
@@ -166,6 +171,7 @@ const LAKES={
  tawar:[[1270,1330],[1300,1312],[1400,1303],[1540,1300],[1540,1335],[1475,1390],[1475,1465],[1400,1470],[1300,1450],[1245,1410],[1240,1370]].map(p=>C1(...p)),
  transport:[[455,1300],[520,1300],[570,1335],[575,1400],[640,1445],[720,1440],[765,1480],[740,1510],[640,1520],[570,1490],[480,1420],[490,1350]].map(p=>C2(...p)),
  hotel:[[735,1385],[760,1370],[800,1372],[830,1400],[815,1440],[780,1435]].map(p=>C2(...p)),
+ tionghoa:[[1727,918],[1744,906],[1768,908],[1790,903],[1804,915],[1802,934],[1792,946],[1786,962],[1762,966],[1744,956],[1732,940]],
  plaza:[[545,1360],[590,1375],[610,1410],[605,1440],[580,1460],[530,1478]].map(p=>C1(...p))
 };
 const ISLES=[
@@ -199,5 +205,5 @@ const EVENTS=[
 const FNB=[['Pasar Nusantara','Sky World','foodcourt','Senin–Jumat 08.00–18.30, akhir pekan 07.00–20.00'],['Resto Bantimurung','Taman Burung','burung','Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00'],['Plaza Naung Teduh','Taman Burung','burung','Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00'],['Resto Bakau','Dunia Air Tawar','dat','Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00'],['Resto Bajo','Museum Komodo','komodo','Senin–Jumat 09.00–17.00, akhir pekan 08.00–18.00'],['Tentang Kopi','Community Center','community','Setiap hari 07.00–19.00'],['Anomali Coffee','Merchandise Store','f25','Setiap hari 08.00–20.00'],['Nusantarium','Stasiun tram mover','tram','Setiap hari 08.00–18.00'],['Kopi dibawahtangga','Stasiun A','sta','Setiap hari 07.00–20.00'],['Kuliner Danau Arsipel','Danau Arsipel','arsipel','Setiap hari 08.00–20.00'],['Kuliner Panggung Budaya','Panggung Budaya','panggung','Setiap hari 08.00–20.00'],['Kobain Coffee','Plaza Selatan','parkirselatan','Setiap hari 08.00–20.00'],['Kuliner Plaza Utara','Plaza Utara','parkirutara','Setiap hari 08.00–20.00'],['Kuliner Boulevard','Plaza Lokomotif','loko','Setiap hari 08.00–20.00'],['Food Truck','Mini Borobudur','borobudur','Setiap hari 08.00–20.00']];
 
 // ruang yang dikosongkan dari pohon untuk animasi: [u,v,jari x,jari z,id kolam]
-const SIAP=[[790,479,9,9,'sumsel'],[1289,326,9,9,'kepri'],[1173,453,7.5,7.5,'kaltim'],[1444,250,12,12,'gorontalo'],[1040,961,18,9],[553,712,14,12],[738,571,18,10],[754,359,14,8],[1103,340,9,9],[709,854,16,16],
- [1340,818,60,43],[1368,866,62,10],[1489,806,35,62],[1592,806,42,42],[1842,868,37,37],[1728,812,35,35],[1418,521,47,34],[1500,940,36,29],[525,862,50,35],[1163,826,43,43],[735,332,33,33],[1063,332,38,30],[1662,596,6,6],[1829,698,7,7],[1919,692,7,7],[1858,578,26,20],[1406,600,17,14],[1616,687,13,10],[1746,628,23,23],[508,790,30,24],[1507,646,22,22],[1127,332,16,16],[785,892,30,26],[1143,926,24,24],[318,662,18,18],[1728,448,48,10],[653,735,10,8],[391,842,18,27],[1332,562,24,34],[614,480,20,14],[1420,520,50,38],[804,582,16,16],[586,722,12,12],[1062,862,16,14]];
+const SIAP=[[790,479,9,9,'sumsel'],[1289,326,9,9,'kepri'],[1173,453,7.5,7.5,'kaltim'],[1444,250,12,12,'gorontalo'],[1036,934,13,13],[553,712,14,12],[738,571,18,10],[754,359,14,8],[1103,340,9,9],[709,854,16,16],
+ [1340,818,60,43],[1368,866,62,10],[1489,806,35,62],[1592,806,42,42],[1842,868,37,37],[1728,812,35,35],[1418,521,47,34],[1500,940,36,29],[525,862,50,35],[1163,826,43,43],[735,332,33,33],[1063,332,38,30],[1662,596,6,6],[1829,698,7,7],[1919,692,7,7],[1858,578,26,20],[1406,600,17,14],[1616,687,13,10],[1746,628,23,23],[508,790,30,24],[1507,646,22,22],[1127,332,16,16],[785,892,30,26],[1112,914,24,24],[318,662,18,18],[1728,448,48,10],[653,735,10,8],[391,842,18,27],[1332,562,24,34],[614,480,20,14],[1420,520,50,38],[804,582,16,16],[586,722,12,12],[934,906,30,30],[1060,900,26,28],[1765,934,46,34]];

@@ -1,0 +1,31 @@
+public/tmii/aktor.js
+  s_140a8115b9f95b::t_dfaa7e6b851f1f 100-101,146,148,150-153
+public/tmii/app.js
+  s_140a8115b9f95b::t_d1cc9921a049a7 194,197
+public/tmii/data.js
+  s_140a8115b9f95b::t_5be1253f45f114 60,62-63,66,76,130-131,141,168,214-215
+public/tmii/life.js
+  s_140a8115b9f95b::t_391eb7f60f36d0 9,36,49,57-61,76,79-108,171
+public/tmii/models.js
+  s_140a8115b9f95b::t_76a851bb0dc63b 136-155,157-214,217-253,261-310
+public/tmii/trivia.js
+  s_140a8115b9f95b::t_e98b4ee83162ba 47,49-50,53,63
+public/tmii/world.js
+  s_140a8115b9f95b::t_1900a7382c6681 10,129-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "168c057da3091c2bb9d3a014cdd82c201a511d17",
+  "prompts": {},
+  "sessions": {
+    "s_140a8115b9f95b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12cd5d8d-a9ce-4233-8641-b9b22015c3c2",
+        "model": "unknown"
+      },
+      "human_author": "dioas <dio.adhita@gmail.com>"
+    }
+  }
+}
